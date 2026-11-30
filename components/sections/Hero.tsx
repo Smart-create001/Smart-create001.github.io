@@ -7,6 +7,7 @@ import DecryptedText from '@/components/reactbits/DecryptedText';
 import Magnet from '@/components/reactbits/Magnet';
 import EngineeringCanvas from './EngineeringCanvas';
 import { SectionLabel } from '@/components/ui/Primitives';
+import { profile } from '@/data/profile';
 
 export default function Hero() {
   const reduce = useReducedMotion();
@@ -20,7 +21,7 @@ export default function Hero() {
           transition={{ duration: reduce ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
           <SectionLabel>SMART_TECH // PERSONAL ENGINEERING LAB</SectionLabel>
-          <p className="hero-identity">Smart Agricultural Engineering Student</p>
+          <p className="hero-identity">{profile.name}</p>
           <h1 id="hero-title">
             <span>Building toward</span>
             <span className="hero-accent">
@@ -44,10 +45,7 @@ export default function Hero() {
 
           <p className="hero-disciplines">Mechatronics <i /> Industrial IoT <i /> AI &amp; Computer Vision</p>
           <p className="hero-tagline">Building Intelligent Machines for Agriculture.</p>
-          <p className="hero-description">
-            I build with what I know, learn when I get stuck, and keep iterating — combining mechanical systems,
-            electronics, software, and intelligence toward practical agricultural robotics.
-          </p>
+          <p className="hero-description">{profile.introductionEn}</p>
 
           <div className="hero-actions">
             <Magnet padding={55} magnetStrength={6} disabled={Boolean(reduce)}>

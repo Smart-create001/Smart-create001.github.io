@@ -52,6 +52,16 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 
       <section className="case-visual section-shell">
         <ProjectVisual project={project} />
+        {project.gallery ? (
+          <div className="case-gallery" aria-label="Project photo evidence">
+            {project.gallery.map(photo => (
+              <figure key={photo.src} className={photo.src.includes('netpie-dashboard') ? 'case-gallery__dashboard' : undefined}>
+                <img src={photo.src} alt={photo.alt} loading="lazy" />
+                <figcaption>{photo.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        ) : null}
       </section>
 
       <section className="case-narrative section-shell">

@@ -1,11 +1,14 @@
 export const profile = {
-  name: 'Smart',
+  name: 'Warayut Keawpaisarn',
+  introductionTh: 'ชอบลงมือทำ เรียนรู้จากการลองผิดลองถูก ประยุกต์ใช้สิ่งที่มี และปรับตัวได้ไว',
+  introductionEn: 'I enjoy hands-on work, learning through trial and error, applying what I know, and adapting quickly.',
   role: 'Smart Agricultural Engineering Student',
   institution: 'KMITL, Thailand',
   direction: 'Building toward Agri-Robotics',
-  email: '',
+  email: 'warayut.keawpaisarn@gmail.com',
+  phone: '+66969834387',
   linkedIn: '',
-  github: '',
+  github: 'https://github.com/Smart-create001',
   resumeFile: '',
   availability: ['Internships', 'Research', 'Engineering Collaboration', 'Ag-Tech', 'Robotics']
 };

@@ -1,7 +1,7 @@
 'use client';
 
 import { FormEvent, useMemo, useState } from 'react';
-import { Check, Code2, Copy, Mail, MoveRight, Network, Wrench } from 'lucide-react';
+import { Check, Code2, Copy, Mail, MoveRight, Network, Phone, Wrench } from 'lucide-react';
 import Magnet from '@/components/reactbits/Magnet';
 import { profile } from '@/data/profile';
 
@@ -37,7 +37,8 @@ export default function ContactWorkspace() {
   const social = [
     { label: 'EMAIL', value: profile.email, icon: Mail },
     { label: 'LINKEDIN', value: profile.linkedIn, icon: Network },
-    { label: 'GITHUB', value: profile.github, icon: Code2 }
+    { label: 'GITHUB', value: profile.github, icon: Code2 },
+    { label: 'PHONE', value: profile.phone, icon: Phone }
   ];
 
   return (
@@ -52,7 +53,7 @@ export default function ContactWorkspace() {
             {social.map(item => {
               const Icon = item.icon;
               return item.value ? (
-                <a href={item.label === 'EMAIL' ? `mailto:${item.value}` : item.value} key={item.label} target={item.label === 'EMAIL' ? undefined : '_blank'} rel="noreferrer">
+                <a href={item.label === 'EMAIL' ? `mailto:${item.value}` : item.label === 'PHONE' ? `tel:${item.value}` : item.value} key={item.label} target={item.label === 'EMAIL' || item.label === 'PHONE' ? undefined : '_blank'} rel="noreferrer">
                   <Icon size={17} /><span>{item.label}</span><strong>{item.value}</strong><MoveRight size={15} />
                 </a>
               ) : (

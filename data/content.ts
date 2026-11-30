@@ -11,6 +11,8 @@ export type Project = {
   result: string;
   stack: string[];
   visualType: 'irrigation' | 'robotics' | 'vision';
+  heroImage?: string;
+  gallery?: { src: string; alt: string; caption: string }[];
   evidence: string;
   visualLabel: string;
   summary: string;
@@ -27,41 +29,52 @@ export const projects: Project[] = [
   {
     id: 'smart-irrigation',
     number: '01',
-    category: 'AGRICULTURE × INDUSTRIAL IoT',
+    category: 'AGRICULTURAL IoT × LoRa × AUTOMATION',
     title: 'Industrial Smart Irrigation System',
-    status: 'DEPLOYED',
-    problem: 'Reducing manual irrigation control while enabling remote monitoring and automation.',
-    contribution: ['Embedded Systems', 'Sensors', 'Control', 'IoT Dashboard'],
-    result: 'A working control and monitoring build was deployed. Quantitative field impact has not yet been published.',
-    stack: ['ESP32', 'MQTT', 'Industrial Sensors', 'Automation'],
+    status: 'PROTOTYPE / TESTED',
+    problem: 'The vineyard previously irrigated by estimated volume for several hours every three days, with limited soil-moisture data. Resistive probes were vulnerable to corrosion and readings affected by fertilizer and soil minerals; ordinary wireless links were unreliable across the large, obstructed site.',
+    contribution: ['C++ / Arduino Firmware', 'LoRa 923.2 MHz Network', 'Hardware & Power Integration', 'MQTT / NETPIE Gateway', 'Field Calibration & Testing'],
+    result: 'The field prototype sent sensor data and pump status to NETPIE in real time over a tested 1.5–2 km LoRa link. A calibration fit with the agricultural team reached R² = 0.9351. AUTO/MANUAL testing confirmed that manual control suspends automatic pump operation. The system is currently paused because the field-node battery is depleted.',
+    stack: ['Heltec WiFi LoRa 32 V3', 'ESP32 / SX1262', 'LoRa 923.2 MHz', 'RadioLib', 'U8g2', 'MQTT', 'NETPIE', 'Capacitive Soil Moisture v1.2'],
     visualType: 'irrigation',
-    evidence: 'USED IN A REAL BUILD',
-    visualLabel: 'REAL BUILD',
-    summary: 'A connected irrigation control build combining embedded control, industrial sensing and a remote monitoring layer.',
-    role: 'Embedded systems, sensing, control logic and dashboard integration.',
-    objective: 'Create a practical path from manual irrigation control toward monitored, repeatable automation without overstating field impact.',
+    heroImage: '/images/projects/smart-irrigation/control-box-open.jpg',
+    gallery: [
+      { src: '/images/projects/smart-irrigation/control-box-installed.jpg', alt: 'Installed irrigation control enclosure in the vineyard', caption: 'Field control enclosure installed among the vineyard rows.' },
+      { src: '/images/projects/smart-irrigation/netpie-dashboard.png', alt: 'NETPIE dashboard showing moisture, RSSI, pump status and control modes', caption: 'NETPIE dashboard with moisture, RSSI and AUTO / MANUAL controls.' },
+      { src: '/images/projects/smart-irrigation/vineyard-installation.jpg', alt: 'Field device installed beside a vineyard irrigation line', caption: 'Field installation beside a vineyard irrigation line.' },
+      { src: '/images/projects/smart-irrigation/lora-prototype.jpg', alt: 'Heltec LoRa board and antenna in a prototype enclosure', caption: 'LoRa board and antenna during prototype assembly.' },
+      { src: '/images/projects/smart-irrigation/team-installation.jpg', alt: 'Project team working on the field control enclosure', caption: 'Team members assembling the field control unit.' },
+      { src: '/images/projects/smart-irrigation/field-configuration.jpg', alt: 'Team member configuring the irrigation system on a laptop outdoors', caption: 'On-site configuration and testing.' }
+    ],
+    evidence: 'FIELD TESTED / 1.5–2 KM LoRa',
+    visualLabel: 'FIELD PROTOTYPE',
+    summary: 'A LoRa-based soil-moisture monitoring and irrigation-control prototype built and field-tested at Monsoon Valley Vineyard as a second-year Agricultural Instrumentation and IoT course project.',
+    role: 'Member of LoRa Team 1. Developed embedded firmware and communication protocols, integrated gateway/cloud messaging, designed field-node power and enclosure integration, and supported calibration and field tests with the Capacitive Sensor 2 team.',
+    objective: 'Measure soil moisture with a calibrated capacitive sensor and use a long-range LoRa link to monitor conditions and control irrigation through a cloud dashboard.',
     system: [
-      { label: 'INPUT', detail: 'Industrial sensors and operator commands' },
-      { label: 'CONTROL', detail: 'ESP32 control logic and actuator handling' },
-      { label: 'NETWORK', detail: 'MQTT telemetry and remote status' },
-      { label: 'OUTPUT', detail: 'Irrigation control and monitoring dashboard' }
+      { label: 'SENSOR NODE', detail: 'Capacitive Soil Moisture v1.2 reads field conditions; calibrated raw readings are converted to moisture percentage and sent as a compact LoRa message.' },
+      { label: 'GATEWAY', detail: 'Heltec ESP32 / SX1262 receives LoRa packets, converts them to JSON, then publishes through MQTT over 2.4 GHz Wi-Fi to NETPIE.' },
+      { label: 'CLOUD', detail: 'NETPIE dashboard displays soil moisture, RSSI and pump state in real time, and provides AUTO / MANUAL controls.' },
+      { label: 'PUMP NODE', detail: 'Receives LoRa commands and switches the relay for drip irrigation near the grapevine canopy.' }
     ],
     decisions: [
-      { title: 'Separate control from display', detail: 'The irrigation system should keep its control responsibilities clear even when the dashboard is unavailable.' },
-      { title: 'Treat connectivity as a layer', detail: 'Remote monitoring supports the build; it is not presented as proof of agricultural impact.' },
-      { title: 'Design for replacement evidence', detail: 'The interface reserves large areas for real field photos, wiring views and future test logs.' }
+      { title: 'Use a capacitive probe', detail: 'The team selected a capacitive moisture probe to avoid the corrosion issues reported with resistive probes in fertilized soil.' },
+      { title: 'Use compact LoRa messages', detail: 'A star topology carries short sensor and pump-status messages over 923.2 MHz, with a gateway bridging the field network to Wi-Fi and MQTT.' },
+      { title: 'Keep manual control authoritative', detail: 'AUTO / MANUAL logic was tested so that selecting manual mode suspends automatic pump operation and prevents conflicting commands.' },
+      { title: 'Design for field protection', detail: 'The field control assembly used a weatherproof enclosure, 12 V battery, buck converter, circuit breaker, OLED and status LEDs.' }
     ],
     evidenceItems: [
-      { claim: 'A physical control build exists.', support: 'Project is labeled as a real build and deployed system.', strength: 'USED IN BUILD' },
-      { claim: 'Remote monitoring was integrated.', support: 'MQTT and dashboard integration are part of the documented contribution.', strength: 'USED IN BUILD' },
-      { claim: 'The system reduces labor.', support: 'Not yet supported by published field measurement.', strength: 'OBSERVED' }
+      { claim: 'LoRa field communication reached 1.5–2 km.', support: 'Range and RSSI were tested between vineyard field nodes and the gateway.', strength: 'TESTED' },
+      { claim: 'The moisture calibration fit reached R² = 0.9351.', support: 'Linear calibration equation y = -56.546x + 2831.1 was provided by the agricultural team.', strength: 'TESTED' },
+      { claim: 'Manual mode suspends automatic pump operation.', support: 'AUTO / MANUAL control behavior was tested on the dashboard.', strength: 'TESTED' },
+      { claim: 'The system saves water or labor.', support: 'No measured water-use or labor comparison was provided.', strength: 'OBSERVED' }
     ],
     lessons: [
-      'A useful control system needs clear behavior when connectivity is interrupted.',
-      'Field value should be measured separately from whether the electronics function.',
-      'Operator workflow belongs in the engineering requirements, not as an afterthought.'
+      'Long-range communication, reliable power and practical field installation all matter to an outdoor IoT system.',
+      'Sensor calibration and field testing are necessary before treating a moisture percentage as meaningful.',
+      'Manual control needs clear priority over automatic behavior when an operator takes control.'
     ],
-    nextSteps: ['Add verified field photographs and wiring evidence.', 'Document operating limits and failure states.', 'Measure field workflow before making labor-impact claims.']
+    nextSteps: ['Add solar charging and deep sleep to extend field-node battery life.', 'Add gateway auto-reconnect and offline / critical-moisture alerts.', 'Measure water use and operator workload before claiming agricultural impact.']
   },
   {
     id: 'rescue-robotics',
