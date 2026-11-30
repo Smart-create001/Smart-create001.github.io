@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import { LanguageProvider, LanguageText } from '@/components/layout/LanguageProvider';
 import "./globals.css";
 import "./full-version.css";
 
@@ -55,10 +56,12 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <a className="skip-link" href="#main-content">Skip to content</a>
-        <Navbar />
-        {children}
-        <Footer />
+        <LanguageProvider>
+          <a className="skip-link" href="#main-content"><LanguageText en="Skip to content" th="ข้ามไปยังเนื้อหา" /></a>
+          <Navbar />
+          {children}
+          <Footer />
+        </LanguageProvider>
       </body>
     </html>
   );

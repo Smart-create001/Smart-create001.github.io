@@ -4,7 +4,7 @@
 // Source: React Bits — TS + Tailwind variant
 // https://reactbits.dev/text-animations/decrypted-text
 import { useEffect, useState, useRef, useMemo, useCallback } from 'react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import type { HTMLMotionProps } from 'motion/react';
 
 interface DecryptedTextProps extends HTMLMotionProps<'span'> {
@@ -39,6 +39,7 @@ export default function DecryptedText({
   clickMode = 'once',
   ...props
 }: DecryptedTextProps) {
+  const reduceMotion = useReducedMotion();
   const [displayText, setDisplayText] = useState<string>(text);
   const [isAnimating, setIsAnimating] = useState<boolean>(false);
   const [revealedIndices, setRevealedIndices] = useState<Set<number>>(new Set());
@@ -148,7 +149,7 @@ export default function DecryptedText({
   }, [sequential, computeOrder, fillAllIndices, shuffleText, text]);
 
   useEffect(() => {
-    if (!isAnimating) return;
+    if (reduceMotion || !isAnimating) return;
     let currentIteration = 0;
     const getNextIndex = (revealedSet: Set<number>): number => {
       const textLength = text.length;
@@ -241,6 +242,7 @@ export default function DecryptedText({
     return () => clearInterval(intervalRef.current ?? undefined);
   }, [
     isAnimating,
+    reduceMotion,
     text,
     speed,
     maxIterations,
@@ -289,7 +291,7 @@ export default function DecryptedText({
   }, [text]);
 
   useEffect(() => {
-    if (animateOn !== 'view' && animateOn !== 'inViewHover') return;
+    if (reduceMotion || (animateOn !== 'view' && animateOn !== 'inViewHover')) return;
     const observerCallback = (entries: IntersectionObserverEntry[]) => {
       entries.forEach(entry => {
         if (entry.isIntersecting && !hasAnimated) {
@@ -308,20 +310,21 @@ export default function DecryptedText({
     return () => {
       if (currentRef) observer.unobserve(currentRef);
     };
-  }, [animateOn, hasAnimated, triggerDecrypt]);
+  }, [animateOn, hasAnimated, reduceMotion, triggerDecrypt]);
 
   useEffect(() => {
-    if (animateOn === 'click') encryptInstantly();
+    if (!reduceMotion && animateOn === 'click') encryptInstantly();
     else {
+      setIsAnimating(false);
       setDisplayText(text);
       setIsDecrypted(true);
     }
     setRevealedIndices(new Set());
     setDirection('forward');
-  }, [animateOn, text, encryptInstantly]);
+  }, [animateOn, text, encryptInstantly, reduceMotion]);
 
   const animateProps =
-    animateOn === 'hover' || animateOn === 'inViewHover'
+    reduceMotion ? {} : animateOn === 'hover' || animateOn === 'inViewHover'
       ? { onMouseEnter: triggerHoverDecrypt, onMouseLeave: resetToPlainText }
       : animateOn === 'click'
         ? { onClick: handleClick }

@@ -1,5 +1,8 @@
+'use client';
+
 import { Cpu, Droplets, ScanLine } from 'lucide-react';
 import type { Project } from '@/data/content';
+import { useLanguage } from '@/components/layout/LanguageProvider';
 
 export default function ProjectVisual({
   project,
@@ -8,15 +11,19 @@ export default function ProjectVisual({
   project: Project;
   compact?: boolean;
 }) {
+  const { language, t } = useLanguage();
+  const thai = language === 'th' && project.id === 'smart-irrigation';
+
   return (
     <div
       className={`project-visual project-visual--${project.visualType} ${project.heroImage ? 'project-visual--photo' : ''} ${compact ? 'project-visual--compact' : ''}`}
-      aria-label={project.heroImage ? `${project.title} field photograph` : `${project.title} technical visual placeholder`}
+      lang={thai ? 'th' : 'en'}
+      aria-label={thai ? `ภาพถ่ายภาคสนามของ${project.title}` : `${project.title} ${project.heroImage ? 'field photograph' : 'technical visual placeholder'}`}
     >
-      {project.heroImage ? <img className="project-visual__photo" src={project.heroImage} alt="Open field control enclosure with LoRa board, battery, converter and circuit breaker" loading={compact ? 'lazy' : 'eager'} /> : null}
+      {project.heroImage ? <img className="project-visual__photo" src={project.heroImage} alt={t('Open field control enclosure with LoRa board, battery, converter and circuit breaker', 'ภายในตู้ควบคุมภาคสนามมีบอร์ด LoRa แบตเตอรี่ ตัวแปลงแรงดัน และเบรกเกอร์')} loading={compact ? 'lazy' : 'eager'} /> : null}
       <div className="project-visual__meta">
         <span>{project.visualLabel}</span>
-        <span>{project.heroImage ? 'REAL PROJECT PHOTOGRAPH' : 'VISUAL PLACEHOLDER / REPLACE WITH REAL EVIDENCE'}</span>
+        <span>{project.heroImage ? t('REAL PROJECT PHOTOGRAPH', 'ภาพถ่ายจากโครงการ') : 'VISUAL PLACEHOLDER / REPLACE WITH REAL EVIDENCE'}</span>
       </div>
       {project.visualType === 'irrigation' && !project.heroImage ? (
         <div className="irrigation-diagram" aria-hidden="true">
@@ -52,7 +59,7 @@ export default function ProjectVisual({
         </div>
       ) : null}
       <div className="project-visual__caption">
-        <span>{project.heroImage ? 'Field control enclosure / Monsoon Valley Vineyard' : <>Replace with Smart&apos;s real workshop / field evidence</>}</span>
+        <span>{project.heroImage ? t('Field control enclosure / Monsoon Valley Vineyard', 'ตู้ควบคุมภาคสนาม / ไร่องุ่น Monsoon Valley') : <>Replace with Smart&apos;s real workshop / field evidence</>}</span>
         <span>{project.evidence}</span>
       </div>
     </div>

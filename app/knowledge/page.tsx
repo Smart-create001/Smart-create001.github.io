@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function KnowledgePage() {
   return (
-    <main id="main-content" className="route-page">
+    <main id="main-content" lang="en" className="route-page">
       <RouteIntro
         eyebrow="FROM THE LAB // KNOWLEDGE"
         title="Learning becomes"

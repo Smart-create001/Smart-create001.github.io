@@ -578,6 +578,18 @@
   .resume-sheet > footer { align-items: flex-start; flex-direction: column; }
 }
 
+.hero h1:lang(th), .route-intro h1:lang(th), .case-hero h1:lang(th) {
+  font-size: clamp(37px, 5.6vw, 82px);
+  line-height: 1.22;
+  letter-spacing: normal;
+}
+.hero-accent:lang(th), .project-card h3:lang(th), .registry-card h2:lang(th),
+.section-heading h2:lang(th), .case-block > h2:lang(th) {
+  line-height: 1.24;
+  letter-spacing: normal;
+}
+.section-heading h2:lang(th), .case-block > h2:lang(th) { font-size: clamp(33px, 5vw, 64px); }
+
 @media print {
   @page { size: A4; margin: 10mm; }
   body { background: #fff !important; }

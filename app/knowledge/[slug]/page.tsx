@@ -28,7 +28,7 @@ export default async function KnowledgeDetailPage({ params }: { params: Promise<
   const related = projects.filter(project => entry.relatedProjects.includes(project.id));
 
   return (
-    <main id="main-content" className="note-page">
+    <main id="main-content" lang="en" className="note-page">
       <article className="note-shell section-shell">
         <header className="note-header">
           <Link href="/knowledge"><ArrowLeft size={14} /> ALL KNOWLEDGE</Link>

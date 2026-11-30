@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function LabPage() {
   return (
-    <main id="main-content" className="route-page lab-route">
+    <main id="main-content" lang="en" className="route-page lab-route">
       <RouteIntro
         eyebrow="LAB STATUS // BUILDING IN PUBLIC"
         title="The work is"

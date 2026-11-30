@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main id="main-content" className="route-page contact-route">
+    <main id="main-content" lang="en" className="route-page contact-route">
       <RouteIntro
         eyebrow="CONTACT // START A CONVERSATION"
         title="Build something"

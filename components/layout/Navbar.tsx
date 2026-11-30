@@ -4,63 +4,68 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
+import { useLanguage } from './LanguageProvider';
+import LanguageSwitch from './LanguageSwitch';
 
 const navItems = [
-  { label: 'WORK', href: '/work' },
-  { label: 'LAB', href: '/lab' },
-  { label: 'KNOWLEDGE', href: '/knowledge' },
-  { label: 'ABOUT', href: '/about' }
+  { en: 'WORK', th: 'ผลงาน', href: '/work' },
+  { en: 'LAB', th: 'ห้องทดลอง', href: '/lab' },
+  { en: 'KNOWLEDGE', th: 'คลังความรู้', href: '/knowledge' },
+  { en: 'ABOUT', th: 'เกี่ยวกับผม', href: '/about' }
 ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const { t } = useLanguage();
 
   const active = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <header className="site-nav-wrap">
-      <nav className="site-nav" aria-label="Primary navigation">
-        <Link className="brand-mark" href="/" onClick={() => setOpen(false)} aria-label="SMART_TECH home">
+      <nav className="site-nav" aria-label={t('Primary navigation', 'เมนูหลัก')}>
+        <Link className="brand-mark" href="/" onClick={() => setOpen(false)} aria-label={t('SMART_TECH home', 'หน้าแรก SMART_TECH')}>
           <span>SMART_TECH</span>
           <span className="brand-mark__light" aria-hidden="true" />
           <small>0.01</small>
         </Link>
 
-        <div className="site-nav__center" aria-label="Page sections">
+        <div className="site-nav__center">
           {navItems.map(item => (
             <Link key={item.href} className={active(item.href) ? 'is-active' : ''} href={item.href} aria-current={active(item.href) ? 'page' : undefined}>
-              {item.label}
+              {t(item.en, item.th)}
             </Link>
           ))}
         </div>
 
-        <div className="site-nav__right">
-          <Link className={active('/resume') ? 'is-active' : ''} href="/resume">RESUME</Link>
-          <Link className={active('/contact') ? 'is-active' : ''} href="/contact">CONTACT</Link>
+        <div className="site-nav__end">
+          <div className="site-nav__right">
+            <Link className={active('/resume') ? 'is-active' : ''} href="/resume">{t('RESUME', 'ประวัติย่อ')}</Link>
+            <Link className={active('/contact') ? 'is-active' : ''} href="/contact">{t('CONTACT', 'ติดต่อ')}</Link>
+          </div>
+          <LanguageSwitch />
+          <button
+            className="nav-toggle"
+            type="button"
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            aria-label={open ? t('Close navigation', 'ปิดเมนู') : t('Open navigation', 'เปิดเมนู')}
+            onClick={() => setOpen(value => !value)}
+          >
+            {open ? <X size={18} /> : <Menu size={18} />}
+          </button>
         </div>
-
-        <button
-          className="nav-toggle"
-          type="button"
-          aria-expanded={open}
-          aria-controls="mobile-navigation"
-          aria-label={open ? 'Close navigation' : 'Open navigation'}
-          onClick={() => setOpen(value => !value)}
-        >
-          {open ? <X size={18} /> : <Menu size={18} />}
-        </button>
       </nav>
 
-      <div id="mobile-navigation" className={`mobile-nav ${open ? 'is-open' : ''}`}>
+      <div id="mobile-navigation" className={`mobile-nav ${open ? 'is-open' : ''}`} inert={!open}>
         {navItems.map(item => (
           <Link key={item.href} className={active(item.href) ? 'is-active' : ''} href={item.href} onClick={() => setOpen(false)}>
-            <span>{item.label}</span>
+            <span>{t(item.en, item.th)}</span>
             <span>↘</span>
           </Link>
         ))}
-        <Link href="/resume" onClick={() => setOpen(false)}><span>RESUME</span><span>↘</span></Link>
-        <Link href="/contact" onClick={() => setOpen(false)}><span>CONTACT</span><span>↘</span></Link>
+        <Link href="/resume" onClick={() => setOpen(false)}><span>{t('RESUME', 'ประวัติย่อ')}</span><span>↘</span></Link>
+        <Link href="/contact" onClick={() => setOpen(false)}><span>{t('CONTACT', 'ติดต่อ')}</span><span>↘</span></Link>
       </div>
     </header>
   );

@@ -1,6 +1,9 @@
+'use client';
+
 import Link from 'next/link';
 import { ArrowLeft, MoveDownRight } from 'lucide-react';
 import DecryptedText from '@/components/reactbits/DecryptedText';
+import { useLanguage } from './LanguageProvider';
 
 export default function RouteIntro({
   eyebrow,
@@ -9,7 +12,8 @@ export default function RouteIntro({
   copy,
   meta,
   backHref,
-  backLabel
+  backLabel,
+  thai
 }: {
   eyebrow: string;
   title: string;
@@ -18,9 +22,14 @@ export default function RouteIntro({
   meta: string[];
   backHref?: string;
   backLabel?: string;
+  thai?: { eyebrow: string; title: string; accent: string; copy: string; meta: string[] };
 }) {
+  const { language } = useLanguage();
+  const isThai = language === 'th' && Boolean(thai);
+  const intro = isThai && thai ? thai : { eyebrow, title, accent, copy, meta };
+
   return (
-    <header className="route-intro section-shell">
+    <header className="route-intro section-shell" lang={isThai ? 'th' : 'en'}>
       <div className="route-intro__grid" aria-hidden="true" />
       <div className="route-intro__topline">
         {backHref ? (
@@ -28,22 +37,22 @@ export default function RouteIntro({
         ) : (
           <span>SMART_TECH // FULL VERSION 0.01</span>
         )}
-        <span>ENGINEERING RECORD / 2026</span>
+        <span>{isThai ? 'บันทึกงานวิศวกรรม / 2026' : 'ENGINEERING RECORD / 2026'}</span>
       </div>
       <div className="route-intro__content">
         <div>
-          <p className="route-intro__eyebrow"><i />{eyebrow}</p>
+          <p className="route-intro__eyebrow"><i />{intro.eyebrow}</p>
           <h1>
-            <span>{title}</span>
-            {accent ? <em><DecryptedText text={accent} animateOn="view" sequential speed={28} maxIterations={12} /></em> : null}
+            <span>{intro.title}</span>
+            {intro.accent ? <em>{isThai ? intro.accent : <DecryptedText text={intro.accent} animateOn="view" sequential speed={28} maxIterations={12} />}</em> : null}
           </h1>
         </div>
         <div className="route-intro__aside">
-          <p>{copy}</p>
-          <div>{meta.map(item => <span key={item}>{item}</span>)}</div>
+          <p>{intro.copy}</p>
+          <div>{intro.meta.map(item => <span key={item}>{item}</span>)}</div>
         </div>
       </div>
-      <div className="route-intro__cue"><span>EXPLORE THE RECORD</span><MoveDownRight size={16} /></div>
+      <div className="route-intro__cue"><span>{isThai ? 'เลื่อนลงเพื่อดูผลงาน' : 'EXPLORE THE RECORD'}</span><MoveDownRight size={16} /></div>
     </header>
   );
 }

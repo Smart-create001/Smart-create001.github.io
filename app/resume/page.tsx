@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ResumePage() {
   return (
-    <main id="main-content" className="resume-page">
+    <main id="main-content" lang="en" className="resume-page">
       <div className="resume-toolbar section-shell">
         <Link href="/about"><ArrowLeft size={14} /> BACK TO ABOUT</Link>
         <span>SMART_TECH // RESUME V0.01</span>

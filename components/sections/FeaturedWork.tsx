@@ -7,21 +7,24 @@ import Link from 'next/link';
 import SpotlightCard from '@/components/reactbits/SpotlightCard';
 import ProjectVisual from '@/components/projects/ProjectVisual';
 import { projects } from '@/data/content';
+import { statusTh, translateIrrigation } from '@/data/irrigation-th';
+import { useLanguage } from '@/components/layout/LanguageProvider';
 import { EvidenceTag, SectionHeading, StatusBadge } from '@/components/ui/Primitives';
 
 export default function FeaturedWork() {
   const [expanded, setExpanded] = useState<string | null>(null);
   const reduce = useReducedMotion();
+  const { language, t } = useLanguage();
 
   return (
     <section id="work" className="work-section section-shell" aria-labelledby="work-title">
       <SectionHeading
-        label="SELECTED WORK // ENGINEERING EVIDENCE"
-        title={<><span id="work-title">Different disciplines.</span><br /><em>One direction.</em></>}
-        copy="These projects were built across different engineering domains, but together they form the foundation I am developing toward Agri-Robotics."
+        label={t('SELECTED WORK // ENGINEERING EVIDENCE', 'ผลงานวิศวกรรม')}
+        title={<><span id="work-title">{t('Different disciplines.', 'ผลงานจากหลายสาขา')}</span><br /><em>{t('One direction.', 'มุ่งสู่หุ่นยนต์เกษตร')}</em></>}
+        copy={t('These projects were built across different engineering domains, but together they form the foundation I am developing toward Agri-Robotics.', 'ผลงานด้านเครื่องกล ระบบควบคุม และซอฟต์แวร์ เป็นพื้นฐานที่ผมนำมาต่อยอดสู่หุ่นยนต์เกษตร')}
       />
 
-      <div className="project-story-rail" aria-label="Project disciplines converge toward Agri-Robotics">
+      <div className="project-story-rail" lang="en" aria-label="Project disciplines converge toward Agri-Robotics">
         <span>MECHANICAL / ROBOTICS</span><i />
         <span>ELECTRONICS / IoT</span><i />
         <span>SOFTWARE / AI</span><b>=</b>
@@ -29,7 +32,9 @@ export default function FeaturedWork() {
       </div>
 
       <div className="projects-list">
-        {projects.map((project, index) => {
+        {projects.map((source, index) => {
+          const isTranslated = language === 'th' && source.id === 'smart-irrigation';
+          const project = isTranslated ? translateIrrigation(source) : source;
           const isExpanded = expanded === project.id;
           return (
             <motion.div
@@ -44,14 +49,14 @@ export default function FeaturedWork() {
                   <ProjectVisual project={project} />
                   <div className="project-card__content">
                     <div className="project-card__topline">
-                      <span>PROJECT {project.number}</span>
-                      <StatusBadge>{project.status}</StatusBadge>
+                      <span>{t('PROJECT', 'โครงการ')} {project.number}</span>
+                      <StatusBadge>{language === 'th' ? statusTh[project.status] : project.status}</StatusBadge>
                     </div>
-                    <p className="project-card__category">{project.category}</p>
-                    <h3>{project.title}</h3>
+                    <p className="project-card__category" lang={isTranslated ? 'th' : 'en'}>{project.category}</p>
+                    <h3 lang={isTranslated ? 'th' : 'en'}>{project.title}</h3>
                     <div className="project-card__problem">
-                      <span>PROBLEM</span>
-                      <p>{project.problem}</p>
+                      <span>{t('PROBLEM', 'ปัญหา')}</span>
+                      <p lang={isTranslated ? 'th' : 'en'}>{project.problem}</p>
                     </div>
 
                     <button
@@ -61,7 +66,7 @@ export default function FeaturedWork() {
                       aria-controls={`project-details-${project.id}`}
                       onClick={() => setExpanded(isExpanded ? null : project.id)}
                     >
-                      <span>{isExpanded ? 'Close evidence' : 'Explore evidence'}</span>
+                      <span>{isExpanded ? t('Close evidence', 'ซ่อนรายละเอียด') : t('Explore evidence', 'ดูหลักฐาน')}</span>
                       <ChevronDown size={17} aria-hidden="true" />
                     </button>
 
@@ -75,24 +80,24 @@ export default function FeaturedWork() {
                       >
                         <div className="project-details__grid">
                           <div>
-                            <span>MY CONTRIBUTION</span>
-                            <ul>{project.contribution.map(item => <li key={item}>{item}</li>)}</ul>
+                            <span>{t('MY CONTRIBUTION', 'สิ่งที่ผมรับผิดชอบ')}</span>
+                            <ul lang={isTranslated ? 'th' : 'en'}>{project.contribution.map(item => <li key={item}>{item}</li>)}</ul>
                           </div>
                           <div>
-                            <span>OBSERVED RESULT</span>
-                            <p>{project.result}</p>
+                            <span>{t('OBSERVED RESULT', 'ผลที่สังเกตได้')}</span>
+                            <p lang={isTranslated ? 'th' : 'en'}>{project.result}</p>
                           </div>
                         </div>
                         <div className="project-stack">
-                          <span>STACK</span>
+                          <span>{t('STACK', 'เครื่องมือ')}</span>
                           <div>{project.stack.map(item => <EvidenceTag key={item}>{item}</EvidenceTag>)}</div>
                         </div>
                       </motion.div>
                     </AnimatePresence>
 
                     <div className="project-card__footer">
-                      <EvidenceTag>{project.visualLabel}</EvidenceTag>
-                      <Link href={`/work/${project.id}`}>VIEW CASE STUDY <ArrowUpRight size={15} aria-hidden="true" /></Link>
+                      <EvidenceTag><span lang={isTranslated ? 'th' : 'en'}>{project.visualLabel}</span></EvidenceTag>
+                      <Link href={`/work/${project.id}`}>{t('VIEW CASE STUDY', 'ดูกรณีศึกษา')} <ArrowUpRight size={15} aria-hidden="true" /></Link>
                     </div>
                   </div>
                 </article>

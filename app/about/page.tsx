@@ -15,7 +15,7 @@ const direction = ['Agri-Robotics', 'Autonomous Systems', 'Field Robotics', 'Hum
 
 export default function AboutPage() {
   return (
-    <main id="main-content" className="route-page about-route">
+    <main id="main-content" lang="en" className="route-page about-route">
       <RouteIntro
         eyebrow="ABOUT // SMART"
         title="The engineer behind"
