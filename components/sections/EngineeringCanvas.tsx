@@ -68,11 +68,7 @@ export default function EngineeringCanvas() {
       <div className="engine-core" aria-label="Smart, agricultural engineering student">
         <span className="engine-core__orbit" aria-hidden="true" />
         <span className="engine-core__orbit engine-core__orbit--two" aria-hidden="true" />
-        <div className="engine-portrait" aria-hidden="true">
-          <span className="engine-portrait__head" />
-          <span className="engine-portrait__body" />
-          <span className="engine-portrait__seam" />
-        </div>
+        <div className="engine-portrait" aria-hidden="true" />
         <div className="engine-core__label">
           <span>ENGINEER // SMART</span>
           <strong>SYSTEMS THINKING</strong>

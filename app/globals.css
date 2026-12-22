@@ -159,12 +159,7 @@ button { color: inherit; font: inherit; }
 .engine-core { position: absolute; z-index: 3; top: 50%; left: 50%; width: 174px; height: 212px; transform: translate(-50%,-50%); display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .engine-core__orbit { position: absolute; width: 174px; height: 174px; border: 1px dashed rgba(0,255,102,.27); border-radius: 50%; }
 .engine-core__orbit--two { width: 142px; height: 142px; border-style: solid; border-color: rgba(255,255,255,.09); }
-.engine-portrait { position: relative; width: 104px; height: 116px; overflow: hidden; border: 1px solid rgba(255,255,255,.11); border-radius: 50% 50% 12px 12px; background: linear-gradient(145deg,#26312b,#111713 72%); box-shadow: 0 0 36px rgba(0,255,102,.08); }
-.engine-portrait__head { position: absolute; z-index: 2; top: 17px; left: 38px; width: 30px; height: 37px; border-radius: 46% 46% 43% 43%; background: linear-gradient(145deg,#88938d,#4c5751); }
-.engine-portrait__head::before { content: ''; position: absolute; top: -4px; left: 2px; width: 27px; height: 11px; border-radius: 50% 55% 20% 10%; background: #212823; }
-.engine-portrait__body { position: absolute; bottom: -21px; left: 15px; width: 76px; height: 73px; border-radius: 40px 40px 6px 6px; background: linear-gradient(90deg,#d5dad7 0 47%,#a9b2ad 48% 52%,#d5dad7 53%); }
-.engine-portrait__body::after { content: ''; position: absolute; top: 24px; left: 14px; width: 48px; height: 1px; background: #859089; }
-.engine-portrait__seam { position: absolute; z-index: 3; bottom: 9px; left: 52px; width: 1px; height: 38px; background: #758079; }
+.engine-portrait { position: relative; width: 104px; height: 116px; overflow: hidden; border: 1px solid rgba(255,255,255,.11); border-radius: 50% 50% 12px 12px; background: url("/images/smart-profile.webp") center / cover no-repeat, linear-gradient(145deg,#26312b,#111713 72%); box-shadow: 0 0 36px rgba(0,255,102,.08); }
 .engine-core__label { position: absolute; top: 162px; left: 50%; width: 230px; transform: translateX(-50%); text-align: center; }
 .engine-core__label span, .engine-core__label small { display: block; color: #768179; font: 520 7px/1.4 var(--font-geist-mono),monospace; letter-spacing: .1em; }
 .engine-core__label strong { display: block; margin: 5px 0 4px; color: #e3e8e5; font: 650 10px/1.1 var(--font-geist-mono),monospace; letter-spacing: .1em; }
