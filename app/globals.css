@@ -157,10 +157,10 @@ button { color: inherit; font: inherit; }
 .canvas-lines { position: absolute; z-index: 1; inset: 7% 0 4%; width: 100%; height: 89%; overflow: visible; }
 
 .engine-core { position: absolute; z-index: 3; top: 50%; left: 50%; width: 174px; height: 212px; transform: translate(-50%,-50%); display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.engine-core__orbit { position: absolute; width: 174px; height: 174px; border: 1px dashed rgba(0,255,102,.27); border-radius: 50%; }
-.engine-core__orbit--two { width: 142px; height: 142px; border-style: solid; border-color: rgba(255,255,255,.09); }
-.engine-portrait { position: relative; width: 104px; height: 116px; overflow: hidden; border: 1px solid rgba(255,255,255,.11); border-radius: 50% 50% 12px 12px; background: url("/images/smart-profile.webp") center / cover no-repeat, linear-gradient(145deg,#26312b,#111713 72%); box-shadow: 0 0 36px rgba(0,255,102,.08); }
-.engine-core__label { position: absolute; top: 162px; left: 50%; width: 230px; transform: translateX(-50%); text-align: center; }
+.engine-core__orbit { position: absolute; width: 224px; height: 224px; border: 1px dashed rgba(0,255,102,.27); border-radius: 50%; }
+.engine-core__orbit--two { width: 196px; height: 196px; border-style: solid; border-color: rgba(255,255,255,.09); }
+.engine-portrait { position: relative; width: 144px; aspect-ratio: 576 / 720; border-radius: 8px; background: url("/images/smart-profile.webp?v=2") center / contain no-repeat; box-shadow: 0 0 0 4px #0c130f, 0 0 0 5px #30503d, 0 0 36px rgba(0,255,102,.12); }
+.engine-core__label { position: absolute; top: calc(50% + 122px); left: 50%; width: 230px; transform: translateX(-50%); text-align: center; }
 .engine-core__label span, .engine-core__label small { display: block; color: #768179; font: 520 7px/1.4 var(--font-geist-mono),monospace; letter-spacing: .1em; }
 .engine-core__label strong { display: block; margin: 5px 0 4px; color: #e3e8e5; font: 650 10px/1.1 var(--font-geist-mono),monospace; letter-spacing: .1em; }
 
@@ -503,8 +503,7 @@ button { color: inherit; font: inherit; }
   .hero-actions .button { justify-content: space-between; }
   .engineering-canvas { height: auto; min-height: 0; padding: 76px 16px 56px; overflow: visible; background-size: 28px 28px; }
   .engineering-canvas::after, .canvas-lines, .canvas-coordinate { display: none; }
-  .engine-core { position: relative; top: auto; left: auto; width: 100%; height: 218px; transform: none; margin-bottom: 36px; }
-  .engine-core__label { top: 158px; }
+  .engine-core { position: relative; top: auto; left: auto; width: 100%; height: 250px; transform: none; margin-bottom: 60px; }
   .canvas-nodes { display: grid; gap: 9px; }
   .subsystem-node { position: relative; top: auto; left: auto; width: 100%; min-height: 58px; transform: none !important; }
   .subsystem-node__tech { max-height: none; opacity: .55; margin-top: 8px; }
