@@ -25,7 +25,7 @@ export default function ProjectCaseStudy({ source, related }: { source: Project;
       <header className="case-hero section-shell">
         <div className="case-hero__nav">
           <Link href="/work"><ArrowLeft size={14} /> {t('ALL PROJECTS', 'ผลงานทั้งหมด')}</Link>
-          <span>{t('CASE STUDY', 'กรณีศึกษา')} // {project.number} / 03</span>
+          <span>{t('CASE STUDY', 'กรณีศึกษา')}{' // '}{project.number} / 03</span>
         </div>
         <div className="case-hero__grid">
           <div className="case-hero__copy">
@@ -102,21 +102,21 @@ export default function ProjectCaseStudy({ source, related }: { source: Project;
 
           <article id="evidence" className="case-block">
             <span>{t('04 // CLAIM / EVIDENCE MATRIX', '04 // ผลทดสอบและหลักฐาน')}</span>
-            <h2>{t('What the evidence supports.', 'ผลที่ยืนยันได้')}</h2>
+            <h2>{t('What the evidence supports.', 'เราทดสอบแล้วเจออะไรบ้าง')}</h2>
             <div className="evidence-table" role="table" aria-label={t('Project claim and evidence matrix', 'ตารางผลทดสอบและหลักฐาน')}>
               <div role="row" className="evidence-table__head"><span role="columnheader">{t('CLAIM', 'สิ่งที่ตรวจสอบ')}</span><span role="columnheader">{t('CURRENT SUPPORT', 'หลักฐานที่มี')}</span><span role="columnheader">{t('STRENGTH', 'ประเภทหลักฐาน')}</span></div>
               {project.evidenceItems.map(item => (
                 <div role="row" key={item.claim}><strong role="cell">{item.claim}</strong><p role="cell">{item.support}</p><span role="cell"><CircleDotDashed size={13} />{thai ? strengthTh[item.strength] : item.strength}</span></div>
               ))}
             </div>
-            <p className="evidence-note"><CheckCircle2 size={16} /> {t('Result recorded:', 'ผลที่บันทึกไว้')} {project.result}</p>
+            <p className="evidence-note"><CheckCircle2 size={16} /> {!thai && 'Result recorded: '}{project.result}</p>
           </article>
 
           <article id="learning" className="case-block">
             <span>{t('05 // LEARNING & NEXT ITERATION', '05 // บทเรียนและการพัฒนาต่อ')}</span>
             <h2>{t('The build continues.', 'สิ่งที่ได้เรียนรู้และขั้นตอนต่อไป')}</h2>
             <div className="learning-grid">
-              <div><span>{t('WHAT THIS BUILD TAUGHT ME', 'บทเรียนจากโครงการ')}</span><ul>{project.lessons.map(item => <li key={item}>{item}</li>)}</ul></div>
+              <div><span>{t('WHAT THIS BUILD TAUGHT ME', 'สิ่งที่ผมได้เรียนรู้')}</span><ul>{project.lessons.map(item => <li key={item}>{item}</li>)}</ul></div>
               <div><span>{t('NEXT EVIDENCE TO CREATE', 'สิ่งที่วางแผนทำต่อ')}</span><ol>{project.nextSteps.map(item => <li key={item}>{item}</li>)}</ol></div>
             </div>
           </article>

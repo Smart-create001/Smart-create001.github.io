@@ -1,5 +1,7 @@
 'use client';
 
+import { useLanguage } from '@/components/layout/LanguageProvider';
+
 import { motion, useReducedMotion } from 'motion/react';
 import { CircuitBoard, Cog, Cpu, Leaf, Tractor, Waypoints } from 'lucide-react';
 import SpotlightCard from '@/components/reactbits/SpotlightCard';
@@ -15,6 +17,7 @@ const originSteps = [
 ];
 
 function OriginTrail() {
+  const { t } = useLanguage();
   const reduce = useReducedMotion();
   return (
     <div className="origin-trail" aria-label="Journey from rural roots toward Agri-Robotics">
@@ -34,7 +37,13 @@ function OriginTrail() {
           >
             <span className="origin-step__number">0{index + 1}</span>
             <span className="origin-step__icon"><Icon size={18} strokeWidth={1.5} aria-hidden="true" /></span>
-            <div><strong>{step.label}</strong><p>{step.note}</p></div>
+            <div><strong>{step.label}</strong><p>{t(step.note, [
+              'ช่วงหนึ่งผมโตมากับท้องนาและวิถีชีวิตในชนบท',
+              'พอเรียนวิศวะ ผมเริ่มสังเกตกลไกและข้อจำกัดของงานเดิม ๆ',
+              'ผมลองใช้เซนเซอร์วัดความชื้นและส่งข้อมูลจากไร่องุ่น',
+              'ผมฝึกประกอบหุ่นยนต์และควบคุมมอเตอร์',
+              'ผมอยากนำสิ่งที่ฝึกมาใช้ช่วยคนทำเกษตร',
+            ][index])}</p></div>
           </motion.div>
         );
       })}
@@ -43,18 +52,19 @@ function OriginTrail() {
 }
 
 export default function OriginCapabilities() {
+  const { t } = useLanguage();
   return (
     <>
       <section className="origin-section section-shell" aria-labelledby="origin-title">
         <div className="origin-grid">
           <div>
-            <SectionHeading label="ORIGIN // WHY AGRICULTURE" title={<span id="origin-title">Agriculture came<br />before engineering.</span>} />
+            <SectionHeading label="ORIGIN // WHY AGRICULTURE" title={<span id="origin-title">{t("Agriculture came", "ก่อนเรียนวิศวะ")}<br />{t("before engineering.", "ผมคุ้นกับท้องนา")}</span>} />
             <Reveal className="origin-copy" delay={.08}>
-              <p>I spent part of my childhood in rural Thailand around farming, rice fields, animals, and everyday agricultural life.</p>
-              <p>Years later, after entering Smart Agricultural Engineering, I began seeing the same environment through an engineering perspective.</p>
-              <p>Agriculture faces difficult problems: physical workload, an aging workforce, labor shortages, and technologies that can be difficult to adopt.</p>
-              <p>That eventually led me toward a question:</p>
-              <strong>How can robotics reduce agricultural workload without forcing farmers to become technologists first?</strong>
+              <p>{t("I spent part of my childhood in rural Thailand around farming, rice fields, animals, and everyday agricultural life.", "ตอนเด็ก ๆ ผมใช้ชีวิตช่วงหนึ่งในชนบท ได้เห็นทั้งท้องนา สัตว์เลี้ยง และงานที่คนทำเกษตรต้องทำทุกวัน")}</p>
+              <p>{t("Years later, after entering Smart Agricultural Engineering, I began seeing the same environment through an engineering perspective.", "พอมาเรียนวิศวกรรมเกษตรอัจฉริยะ ผมเริ่มมองงานที่เคยเห็นจนชินด้วยสายตาที่ต่างออกไป")}</p>
+              <p>{t("Agriculture faces difficult problems: physical workload, an aging workforce, labor shortages, and technologies that can be difficult to adopt.", "งานหลายอย่างยังต้องออกแรงมาก ขณะที่คนทำงานอายุมากขึ้นและหาแรงงานยากขึ้น เครื่องมือใหม่ ๆ ก็อาจใช้ยากสำหรับคนที่ต้องใช้มันทุกวัน")}</p>
+              <p>{t("That eventually led me toward a question:", "ผมเลยสงสัยว่า")}</p>
+              <strong>{t("How can robotics reduce agricultural workload without forcing farmers to become technologists first?", "เราจะทำให้หุ่นยนต์ช่วยเบาแรงได้ยังไง โดยที่คนใช้ไม่ต้องเก่งเรื่องเทคโนโลยีก่อน?")}</strong>
             </Reveal>
           </div>
           <Reveal className="origin-visual" delay={.12}><OriginTrail /></Reveal>
@@ -62,7 +72,7 @@ export default function OriginCapabilities() {
 
         <Reveal className="philosophy-statement">
           <span>CORE PHILOSOPHY // HUMAN-CENTERED ENGINEERING</span>
-          <blockquote>Technology must adapt to farmers,<br /><em>not farmers to technology.</em></blockquote>
+          <blockquote>{t("Technology must adapt to farmers,", "ผมอยากให้เครื่องมือ")}<br /><em>{t("not farmers to technology.", "เข้ากับวิธีทำงานของเกษตรกร")}</em></blockquote>
           <small>DESIGN INPUT / FARMER WORKFLOW&nbsp;&nbsp;&nbsp;→&nbsp;&nbsp;&nbsp;SYSTEM OUTPUT / USEFUL TECHNOLOGY</small>
         </Reveal>
       </section>
@@ -70,8 +80,8 @@ export default function OriginCapabilities() {
       <section className="capabilities-section section-shell" aria-labelledby="capabilities-title">
         <SectionHeading
           label="ENGINEERING STACK // CAPABILITIES"
-          title={<span id="capabilities-title">Building across<br /><em>the system.</em></span>}
-          copy="Capabilities are shown as evidence-linked working domains — never as unsupported percentages or expert badges."
+          title={<span id="capabilities-title">{t("Building across", "ทักษะที่ผมฝึก")}<br /><em>{t("the system.", "จากการทำโปรเจกต์")}</em></span>}
+          copy={t('Capabilities are shown as evidence-linked working domains — never as unsupported percentages or expert badges.', 'ผมฝึกทั้งงานช่าง งานอิเล็กทรอนิกส์ และการเขียนโปรแกรม ลองดูได้ครับว่าผมใช้แต่ละทักษะกับงานไหนบ้าง')}
         />
 
         <div className="capability-grid">
@@ -84,7 +94,11 @@ export default function OriginCapabilities() {
                     {index === 0 ? <Cog size={19} aria-hidden="true" /> : index === 1 ? <CircuitBoard size={19} aria-hidden="true" /> : <Cpu size={19} aria-hidden="true" />}
                   </div>
                   <h3>{capability.title}</h3>
-                  <p>{capability.statement}</p>
+                  <p>{t(capability.statement, [
+                    'ผมฝึกขึ้นรูปชิ้นส่วน ประกอบโครง และทำให้หุ่นยนต์เคลื่อนที่ได้',
+                    'ผมเชื่อมเซนเซอร์เข้ากับบอร์ด แล้วส่งข้อมูลไปยังระบบควบคุม',
+                    'ผมลองเขียนโปรแกรมให้คอมพิวเตอร์มองหาวัตถุในภาพ',
+                  ][index])}</p>
                   <ul>{capability.items.map(item => <li key={item}>{item}</li>)}</ul>
                   <div className="capability-evidence">
                     <SectionLabel>EVIDENCE-BASED SKILLS</SectionLabel>

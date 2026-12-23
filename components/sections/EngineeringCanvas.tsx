@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Cpu, Eye, Factory, Leaf, Radio, Wrench } from 'lucide-react';
 import { subsystems } from '@/data/content';
+import { profile } from '@/data/profile';
 import { CornerMarks } from '@/components/ui/Primitives';
 
 const icons = {
@@ -68,7 +69,7 @@ export default function EngineeringCanvas() {
       <div className="engine-core" aria-label="Smart, agricultural engineering student">
         <span className="engine-core__orbit" aria-hidden="true" />
         <span className="engine-core__orbit engine-core__orbit--two" aria-hidden="true" />
-        <div className="engine-portrait" aria-hidden="true" />
+        <div className="engine-portrait" role="img" aria-label={profile.name} />
         <div className="engine-core__label">
           <span>ENGINEER // SMART</span>
           <strong>SYSTEMS THINKING</strong>

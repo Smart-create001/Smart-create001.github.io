@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Warayut Keawpaisarn',
-  introductionTh: 'ชอบลงมือทำ เรียนรู้จากการลองผิดลองถูก ประยุกต์ใช้สิ่งที่มี และปรับตัวได้ไว',
+  introductionTh: 'ผมชอบเริ่มจากของที่มีอยู่ ลองต่อวงจร เขียนโค้ด แล้วดูว่ามันทำงานอย่างที่คิดไหม พอเจอปัญหา ผมก็หาความรู้เพิ่ม ปรับวิธี แล้วลองใหม่',
   introductionEn: 'I enjoy hands-on work, learning through trial and error, applying what I know, and adapting quickly.',
   role: 'Smart Agricultural Engineering Student',
   institution: 'KMITL, Thailand',

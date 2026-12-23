@@ -1,5 +1,7 @@
 'use client';
 
+import { useLanguage } from '@/components/layout/LanguageProvider';
+
 import { useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
@@ -9,6 +11,7 @@ import { knowledge, researchQuestions, roadmap, trail } from '@/data/content';
 import { CornerMarks, EvidenceTag, Reveal, SectionHeading, SectionLabel, StatusBadge } from '@/components/ui/Primitives';
 
 function CapabilityRoadmap() {
+  const { t } = useLanguage();
   const [active, setActive] = useState(0);
   const reduce = useReducedMotion();
   return (
@@ -52,7 +55,14 @@ function CapabilityRoadmap() {
         >
           <span>ACTIVE CAPABILITY / 0{active + 1}</span>
           <strong>{roadmap[active].title}</strong>
-          <p>{roadmap[active].note}</p>
+          <p>{t(roadmap[active].note, [
+            'ผมอยากเริ่มจากโครงสร้างและระบบควบคุมที่ทดสอบซ้ำได้',
+            'เลือกวัดสิ่งที่บอกสภาพของพืช เครื่องจักร และพื้นที่ได้จริง',
+            'ส่งข้อมูลระหว่างเซนเซอร์ ระบบควบคุม และคนใช้งาน',
+            'ฝึกให้หุ่นยนต์นำทางและตัดสินใจภายในขอบเขตที่กำหนด',
+            'ฝึกให้หุ่นยนต์หยิบจับสิ่งของอย่างปลอดภัยในสภาพแวดล้อมที่เปลี่ยนไป',
+            'นำทุกส่วนมารวมกัน แล้วปรับให้เข้ากับพื้นที่และวิธีทำงานของเกษตรกร',
+          ][active])}</p>
         </motion.div>
       </AnimatePresence>
     </div>
@@ -93,16 +103,17 @@ function EngineeringTrail() {
 const knowledgeIcons = [ScanSearch, BookMarked, FlaskConical, Boxes];
 
 export default function VisionKnowledge() {
+  const { t } = useLanguage();
   return (
     <>
       <section className="vision-section" aria-labelledby="vision-title">
         <div className="vision-section__grid-bg" aria-hidden="true" />
         <div className="section-shell">
           <div className="vision-heading-grid">
-            <SectionHeading label="VISION // AGRI-ROBOTICS" title={<span id="vision-title">Building capability<br /><em>before claiming the future.</em></span>} />
+            <SectionHeading label="VISION // AGRI-ROBOTICS" title={<span id="vision-title">{t("Building capability", "ก่อนจะสร้างหุ่นยนต์")}<br /><em>{t("before claiming the future.", "ผมต้องฝึกอะไรบ้าง")}</em></span>} />
             <Reveal className="vision-principle">
               <span>DESIGN PRINCIPLE</span>
-              <blockquote>Technology must adapt to farmers,<br /><em>not farmers to technology.</em></blockquote>
+              <blockquote>{t("Technology must adapt to farmers,", "ผมอยากให้เครื่องมือ")}<br /><em>{t("not farmers to technology.", "เข้ากับวิธีทำงานของเกษตรกร")}</em></blockquote>
               <StatusBadge tone="neutral">VISION / CONCEPT</StatusBadge>
             </Reveal>
           </div>
@@ -113,7 +124,11 @@ export default function VisionKnowledge() {
             <div className="question-grid">
               {researchQuestions.map((question, index) => (
                 <Reveal key={question} delay={index * .08}>
-                  <article><span>0{index + 1}</span><HelpCircle size={19} strokeWidth={1.4} aria-hidden="true" /><h3>{question}</h3><small>OPEN QUESTION / REQUIRES FIELD EVIDENCE</small></article>
+                  <article><span>0{index + 1}</span><HelpCircle size={19} strokeWidth={1.4} aria-hidden="true" /><h3>{t(question, [
+                    'ระบบอัตโนมัติช่วยเบาแรงเกษตรกรได้ตรงไหนบ้าง?',
+                    'ถ้าเลือกได้หนึ่งงาน เราควรทำให้งานไหนเป็นอัตโนมัติก่อน?',
+                    'หุ่นยนต์ควรปรับตัวอย่างไรเมื่อสภาพในไร่เปลี่ยนไป?',
+                  ][index])}</h3><small>OPEN QUESTION / REQUIRES FIELD EVIDENCE</small></article>
                 </Reveal>
               ))}
             </div>
@@ -124,8 +139,8 @@ export default function VisionKnowledge() {
       <section id="knowledge" className="knowledge-section section-shell" aria-labelledby="knowledge-title">
         <SectionHeading
           label="FROM THE LAB // KNOWLEDGE"
-          title={<span id="knowledge-title">What I am learning,<br /><em>testing and questioning.</em></span>}
-          copy="A modern engineering notebook where claims stay connected to their maturity and evidence."
+          title={<span id="knowledge-title">{t("What I am learning,", "เรื่องที่ผมกำลังเรียน")}<br /><em>{t("testing and questioning.", "ลองทำ และตั้งคำถาม")}</em></span>}
+          copy={t('A modern engineering notebook where claims stay connected to their maturity and evidence.', 'ผมจดแยกไว้ว่าอ่านเจออะไร ผมเข้าใจอย่างไร และเรื่องไหนยังต้องทดลองต่อ')}
         />
 
         <div className="knowledge-grid">
@@ -136,12 +151,17 @@ export default function VisionKnowledge() {
                 <SpotlightCard className={`knowledge-card knowledge-card--${index + 1}`} spotlightColor="rgba(0, 255, 102, 0.08)">
                   <article>
                     <div className="knowledge-card__top"><span>0{index + 1} / {item.type}</span><Icon size={18} strokeWidth={1.5} aria-hidden="true" /></div>
-                    <h3>{item.title}</h3>
+                    <h3>{t(item.title, [
+                      'ผมอยากเข้าใจวิธีทำงานของเกษตรกรก่อนออกแบบระบบอัตโนมัติ',
+                      'สิ่งที่ผมเข้าใจเกี่ยวกับการนำทางอัตโนมัติในตอนนี้',
+                      'ทดลองควบคุมมอเตอร์ #04',
+                      'หุ่นยนต์เก็บเกี่ยวแบบไหนน่าจะใช้กับไร่ในไทยได้บ้าง?',
+                    ][index])}</h3>
                     <div className="knowledge-card__status"><span>STATUS // {item.status}</span><span>EVIDENCE // {item.evidence}</span></div>
                     {item.source ? (
                       <div className="knowledge-interpretation">
-                        <div><span>SOURCE SAYS</span><p>{item.source}</p></div>
-                        <div><span>MY INTERPRETATION</span><p>{item.interpretation}</p></div>
+                        <div><span>SOURCE SAYS</span><p>{t(item.source, 'หุ่นยนต์เก็บเกี่ยวต้องรับรู้สภาพแวดล้อม วางแผน และปรับแรงสัมผัสให้เหมาะสม')}</p></div>
+                        <div><span>MY INTERPRETATION</span><p>{t(item.interpretation, 'ผมอยากรู้ว่าเวลาเอาไปใช้ในไร่ของไทย ขั้นตอนการเก็บเกี่ยวของหุ่นยนต์จะเข้ากับวิธีทำงานของคนในไร่แค่ไหน')}</p></div>
                       </div>
                     ) : (
                       <div className="knowledge-card__signal"><i aria-hidden="true" /><span>{index === 0 ? 'FIELD OBSERVATION' : index === 1 ? 'CONCEPT MAPPING' : 'TEST LOG / SINGLE RUN'}</span></div>

@@ -10,12 +10,10 @@ export default function SmartTechExperience() {
     <main id="main-content">
       <Hero />
       <FeaturedWork />
-      <div lang="en">
-        <OriginCapabilities />
-        <LabProcess />
-        <VisionKnowledge />
-        <AboutContact />
-      </div>
+      <OriginCapabilities />
+      <LabProcess />
+      <VisionKnowledge />
+      <AboutContact />
     </main>
   );
 }

@@ -6,10 +6,29 @@ import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import Link from 'next/link';
 import SpotlightCard from '@/components/reactbits/SpotlightCard';
 import ProjectVisual from '@/components/projects/ProjectVisual';
-import { projects } from '@/data/content';
+import { projects, type Project } from '@/data/content';
 import { statusTh, translateIrrigation } from '@/data/irrigation-th';
 import { useLanguage } from '@/components/layout/LanguageProvider';
 import { EvidenceTag, SectionHeading, StatusBadge } from '@/components/ui/Primitives';
+
+const otherCardsTh: Record<string, Partial<Project>> = {
+  'rescue-robotics': {
+    title: 'หุ่นยนต์ต่อสู้และกู้ภัย',
+    category: 'หุ่นยนต์ × เครื่องกล × ระบบควบคุม',
+    problem: 'ผมจะทำให้หุ่นยนต์เคลื่อนที่ได้และทนกับสภาพการแข่งขันได้อย่างไร',
+    contribution: ['ขึ้นรูปชิ้นส่วน', 'ควบคุมมอเตอร์', 'ประกอบระบบ', 'ทดสอบต้นแบบ'],
+    result: 'เราได้ประกอบและทดสอบต้นแบบ แล้วนำสิ่งที่เจอมาปรับทั้งกลไกและระบบควบคุมในรอบถัดไป',
+    visualLabel: 'ต้นแบบหุ่นยนต์',
+  },
+  'book-detector': {
+    title: 'ตรวจจับหนังสือด้วย Computer Vision',
+    category: 'ซอฟต์แวร์ × AI × การมองเห็นของคอมพิวเตอร์',
+    problem: 'ผมอยากรู้ว่าคอมพิวเตอร์จะหาหนังสือในภาพได้อย่างไร เลยลองทำระบบตรวจจับวัตถุตั้งแต่เตรียมข้อมูลจนถึงทดสอบโมเดล',
+    contribution: ['เตรียมชุดข้อมูล', 'ทดสอบโมเดล', 'เชื่อมขั้นตอนประมวลผลภาพ'],
+    result: 'ผมลองระบบกับภาพตัวอย่างได้แล้ว แต่ยังไม่มีชุดข้อมูลประเมินที่ตรวจสอบแล้ว จึงยังสรุปความแม่นยำไม่ได้',
+    visualLabel: 'ทดสอบซอฟต์แวร์',
+  },
+};
 
 export default function FeaturedWork() {
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -20,8 +39,8 @@ export default function FeaturedWork() {
     <section id="work" className="work-section section-shell" aria-labelledby="work-title">
       <SectionHeading
         label={t('SELECTED WORK // ENGINEERING EVIDENCE', 'ผลงานวิศวกรรม')}
-        title={<><span id="work-title">{t('Different disciplines.', 'ผลงานจากหลายสาขา')}</span><br /><em>{t('One direction.', 'มุ่งสู่หุ่นยนต์เกษตร')}</em></>}
-        copy={t('These projects were built across different engineering domains, but together they form the foundation I am developing toward Agri-Robotics.', 'ผลงานด้านเครื่องกล ระบบควบคุม และซอฟต์แวร์ เป็นพื้นฐานที่ผมนำมาต่อยอดสู่หุ่นยนต์เกษตร')}
+        title={<><span id="work-title">{t('Different disciplines.', 'จากวงจรถึงโค้ด')}</span><br /><em>{t('One direction.', 'ผมได้ลองอะไรบ้าง')}</em></>}
+        copy={t('These projects were built across different engineering domains, but together they form the foundation I am developing toward Agri-Robotics.', 'แต่ละงานสอนผมคนละเรื่อง ตั้งแต่ประกอบโครงหุ่นยนต์ไปจนถึงส่งค่าความชื้นจากไร่องุ่นขึ้นจอ ผมอยากเอาสิ่งที่เรียนรู้มารวมกันเพื่อสร้างหุ่นยนต์เกษตร')}
       />
 
       <div className="project-story-rail" lang="en" aria-label="Project disciplines converge toward Agri-Robotics">
@@ -33,8 +52,8 @@ export default function FeaturedWork() {
 
       <div className="projects-list">
         {projects.map((source, index) => {
-          const isTranslated = language === 'th' && source.id === 'smart-irrigation';
-          const project = isTranslated ? translateIrrigation(source) : source;
+          const isTranslated = language === 'th';
+          const project = isTranslated ? { ...translateIrrigation(source), ...otherCardsTh[source.id] } : source;
           const isExpanded = expanded === project.id;
           return (
             <motion.div
@@ -66,7 +85,7 @@ export default function FeaturedWork() {
                       aria-controls={`project-details-${project.id}`}
                       onClick={() => setExpanded(isExpanded ? null : project.id)}
                     >
-                      <span>{isExpanded ? t('Close evidence', 'ซ่อนรายละเอียด') : t('Explore evidence', 'ดูหลักฐาน')}</span>
+                      <span>{isExpanded ? t('Close evidence', 'ซ่อนรายละเอียด') : t('Explore evidence', 'ดูหน้าที่และผลทดสอบ')}</span>
                       <ChevronDown size={17} aria-hidden="true" />
                     </button>
 
@@ -97,7 +116,7 @@ export default function FeaturedWork() {
 
                     <div className="project-card__footer">
                       <EvidenceTag><span lang={isTranslated ? 'th' : 'en'}>{project.visualLabel}</span></EvidenceTag>
-                      <Link href={`/work/${project.id}`}>{t('VIEW CASE STUDY', 'ดูกรณีศึกษา')} <ArrowUpRight size={15} aria-hidden="true" /></Link>
+                      <Link href={`/work/${project.id}`}>{t('VIEW CASE STUDY', 'อ่านเรื่องโปรเจกต์')} <ArrowUpRight size={15} aria-hidden="true" /></Link>
                     </div>
                   </div>
                 </article>

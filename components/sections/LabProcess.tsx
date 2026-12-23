@@ -1,5 +1,7 @@
 'use client';
 
+import { useLanguage } from '@/components/layout/LanguageProvider';
+
 import { motion, useReducedMotion } from 'motion/react';
 import { Activity, ArrowDown, ArrowRight, BookOpen, CircleAlert, Microscope, Wrench } from 'lucide-react';
 import SpotlightCard from '@/components/reactbits/SpotlightCard';
@@ -9,6 +11,7 @@ import { CornerMarks, Reveal, SectionHeading, SectionLabel, StatusBadge } from '
 const statusIcons = [Wrench, BookOpen, Microscope];
 
 function LabStatusCards() {
+  const { t } = useLanguage();
   return (
     <div className="lab-status-grid">
       {labStatus.map((item, index) => {
@@ -19,7 +22,7 @@ function LabStatusCards() {
               <article>
                 <div className="lab-status-card__top"><Icon size={19} strokeWidth={1.6} aria-hidden="true" /><span>0{index + 1}</span></div>
                 <span className="lab-status-card__kind">{item.kind}</span>
-                <h3>{item.title}</h3>
+                <h3>{t(item.title, ['ต้นแบบหุ่นยนต์เคลื่อนที่อัตโนมัติ', 'ROS2 และการนำทางอัตโนมัติ', 'แขนกลและหุ่นยนต์เก็บเกี่ยวผลผลิต'][index])}</h3>
                 <div className="lab-status-card__state"><i aria-hidden="true" /><StatusBadge>{item.status} ●</StatusBadge></div>
               </article>
             </SpotlightCard>
@@ -63,11 +66,12 @@ function ProcessTrace() {
 }
 
 export default function LabProcess() {
+  const { t } = useLanguage();
   return (
     <>
       <section id="lab" className="lab-section section-shell" aria-labelledby="lab-title">
         <div className="lab-section__heading-row">
-          <SectionHeading label="LAB STATUS // LIVE" title={<span id="lab-title">Currently at<br /><em>SMART_TECH.</em></span>} />
+          <SectionHeading label="LAB STATUS // LIVE" title={<span id="lab-title">{t("Currently at", "ช่วงนี้ผมทำอะไรที่")}<br /><em>SMART_TECH.</em></span>} />
           <Reveal className="lab-readout">
             <span>SYSTEM STATUS</span>
             <strong><i aria-hidden="true" /> ACTIVE / ITERATING</strong>
@@ -84,7 +88,7 @@ export default function LabProcess() {
               <article key={item.kind}>
                 <span className="activity-list__index">0{index + 1}</span>
                 <span className="activity-list__kind">{item.kind}</span>
-                <h3>{item.title}</h3>
+                <h3>{t(item.title, ['ทดลองควบคุมมอเตอร์', 'ทำความเข้าใจระบบนำทางอัตโนมัติ', 'งานไหนในไร่ที่คุ้มจะใช้ระบบอัตโนมัติ?'][index])}</h3>
                 <span className={item.when === 'OPEN QUESTION' ? 'is-open' : ''}>{item.when}</span>
               </article>
             ))}
@@ -94,7 +98,7 @@ export default function LabProcess() {
 
       <section className="process-section section-shell" aria-labelledby="process-title">
         <div className="process-heading-grid">
-          <SectionHeading label="ENGINEERING PROCESS" title={<span id="process-title">Build first.<br /><em>Learn when the problem appears.</em></span>} />
+          <SectionHeading label="ENGINEERING PROCESS" title={<span id="process-title">{t("Build first.", "ผมเริ่มจากลองทำ")}<br /><em>{t("Learn when the problem appears.", "ติดตรงไหนก็เรียนเพิ่ม")}</em></span>} />
           <Reveal className="process-note">
             <span>BEHAVIOR TRACE // NOT A CORPORATE FRAMEWORK</span>
             <p>BUILD → GET STUCK → LEARN → FIX → ITERATE</p>
@@ -113,12 +117,12 @@ export default function LabProcess() {
           </div>
           <div className="failure-card__main">
             <div className="failure-card__title"><span>MOTOR CONTROL // THERMAL</span><StatusBadge tone="warning">OBSERVED</StatusBadge></div>
-            <h3>Motor Driver Overheating</h3>
+            <h3>{t("Motor Driver Overheating", "ไดรเวอร์มอเตอร์ร้อนเกินไป")}</h3>
             <div className="failure-grid">
-              <div><span>OBSERVED</span><p>Motor temperature increased beyond expected operating behavior.</p></div>
-              <div><span>QUESTION</span><p>Why is current draw higher than expected?</p></div>
-              <div><span>LEARN</span><p>Motor loading and thermal handling required additional investigation.</p></div>
-              <div><span>FIX</span><p>Driver, cooling and system adjustment.</p></div>
+              <div><span>OBSERVED</span><p>{t("Motor temperature increased beyond expected operating behavior.", "ผมสังเกตว่ามอเตอร์ร้อนกว่าที่คาด")}</p></div>
+              <div><span>QUESTION</span><p>{t("Why is current draw higher than expected?", "ทำไมมอเตอร์ถึงกินกระแสมากกว่าที่คิด?")}</p></div>
+              <div><span>LEARN</span><p>{t("Motor loading and thermal handling required additional investigation.", "ผมต้องศึกษาเรื่องโหลดของมอเตอร์และการระบายความร้อนเพิ่ม")}</p></div>
+              <div><span>FIX</span><p>{t("Driver, cooling and system adjustment.", "ปรับไดรเวอร์ การระบายความร้อน และการตั้งค่าระบบ")}</p></div>
             </div>
             <div className="failure-card__next"><span>NEXT</span><strong>PROTOTYPE V0.4</strong><ArrowDown size={15} aria-hidden="true" /></div>
           </div>

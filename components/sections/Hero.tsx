@@ -25,7 +25,7 @@ export default function Hero() {
           <SectionLabel>{t('SMART_TECH // PERSONAL ENGINEERING LAB', 'SMART_TECH // ห้องทดลองวิศวกรรมส่วนตัว')}</SectionLabel>
           <p className="hero-identity">{profile.name}</p>
           <h1 id="hero-title">
-            <span>{t('Building toward', 'ลงมือสร้างสู่')}</span>
+            <span>{t('Building toward', 'ผมอยากสร้าง')}</span>
             <span className="hero-accent">
               {language === 'th' ? 'หุ่นยนต์เกษตร' : (
                 <DecryptedText
@@ -44,7 +44,7 @@ export default function Hero() {
           </h1>
 
           <p className="hero-disciplines">{t('Mechatronics', 'เมคคาทรอนิกส์')} <i /> {t('Industrial IoT', 'IoT อุตสาหกรรม')} <i /> {t('AI & Computer Vision', 'AI และคอมพิวเตอร์วิทัศน์')}</p>
-          <p className="hero-tagline">{t('Building Intelligent Machines for Agriculture.', 'พัฒนาเครื่องจักรอัจฉริยะสำหรับการเกษตร')}</p>
+          <p className="hero-tagline">{t('Building Intelligent Machines for Agriculture.', 'ผมอยากให้เครื่องจักรช่วยเบาแรงคนทำเกษตรได้จริง')}</p>
           <p className="hero-description">{t(profile.introductionEn, profile.introductionTh)}</p>
 
           <div className="hero-actions">

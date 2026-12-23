@@ -338,7 +338,6 @@
 .about-route-profile { display: grid; grid-template-columns: .82fr 1.18fr; gap: clamp(45px, 7vw, 110px); align-items: center; padding-top: 120px; padding-bottom: 40px; }
 .about-route-profile__visual { position: relative; min-height: 650px; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px), linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px), radial-gradient(circle at 50% 48%,rgba(0,255,102,.075),transparent 32%), #0a0d0b; background-size: 36px 36px,36px 36px,auto,auto; }
 .about-route-profile__visual .about-profile__halo { width: 360px; height: 360px; }
-.about-route-profile__visual .about-silhouette { transform: translate(-50%,-50%) scale(1.25); }
 .about-route-profile__visual > div:last-child { position: absolute; right: 22px; bottom: 22px; left: 22px; display: grid; gap: 7px; padding-top: 17px; border-top: 1px solid var(--line); font-family: var(--font-geist-mono), monospace; }
 .about-route-profile__visual > div:last-child span, .about-route-profile__visual > div:last-child small { color: #66736b; font-size: 8px; letter-spacing: .08em; }
 .about-route-profile__visual > div:last-child strong { color: #a9b5ad; font-size: 10px; letter-spacing: .07em; }
@@ -568,7 +567,6 @@
   .note-body .note-next { padding: 30px 22px 75px; }
   .about-route-profile__visual { min-height: 460px; }
   .about-route-profile__visual .about-profile__halo { width: 270px; height: 270px; }
-  .about-route-profile__visual .about-silhouette { transform: translate(-50%,-50%) scale(1.05); }
   .contact-channels > a, .contact-channels > div { grid-template-columns: 20px 1fr auto; }
   .contact-channels > * > strong { display: none; }
   .resume-toolbar { grid-template-columns: 1fr; }
@@ -600,4 +598,15 @@
   .resume-identity h1 { font-size: 44px; }
   .resume-projects article { min-height: 230px; break-inside: avoid; }
   .resume-summary, .resume-foundation, .resume-projects, .resume-capabilities, .resume-direction { padding: 18px 0; }
+}
+
+:is(.about-route, .about-section, .origin-section, .contact-section, .vision-section):lang(th) :is(h2, h3, blockquote, em, strong) {
+  line-height: 1.35;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+.project-card__footer > a:lang(th), .project-expand:lang(th) {
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: normal;
 }
