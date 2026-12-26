@@ -2,54 +2,12 @@
 
 import { useLanguage } from '@/components/layout/LanguageProvider';
 
-import { motion, useReducedMotion } from 'motion/react';
-import { CircuitBoard, Cog, Cpu, Leaf, Tractor, Waypoints } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { CircuitBoard, Cog, Cpu } from 'lucide-react';
 import SpotlightCard from '@/components/reactbits/SpotlightCard';
 import { capabilities } from '@/data/content';
-import { CornerMarks, EvidenceTag, Reveal, SectionHeading, SectionLabel } from '@/components/ui/Primitives';
-
-const originSteps = [
-  { icon: Leaf, label: 'RURAL ROOTS', note: 'Farming, rice fields, animals, everyday agricultural life.' },
-  { icon: Cog, label: 'ENGINEERING', note: 'A new way to see mechanisms, constraints and systems.' },
-  { icon: Tractor, label: 'SMART AGRICULTURE', note: 'Applying sensing, control and connected technology.' },
-  { icon: Waypoints, label: 'ROBOTICS', note: 'Machines that perceive, move and physically interact.' },
-  { icon: Cpu, label: 'AGRI-ROBOTICS', note: 'A direction built from evidence, not a title already claimed.' }
-];
-
-function OriginTrail() {
-  const { t } = useLanguage();
-  const reduce = useReducedMotion();
-  return (
-    <div className="origin-trail" aria-label="Journey from rural roots toward Agri-Robotics">
-      <CornerMarks />
-      <div className="origin-trail__meta"><span>PERSONAL SYSTEM TRACE</span><span>THAILAND // ONGOING</span></div>
-      <div className="origin-trail__line" aria-hidden="true" />
-      {originSteps.map((step, index) => {
-        const Icon = step.icon;
-        return (
-          <motion.div
-            className="origin-step"
-            key={step.label}
-            initial={reduce ? false : { opacity: .32 }}
-            whileInView={reduce ? undefined : { opacity: 1 }}
-            viewport={{ once: true, margin: '-25% 0px -25%' }}
-            transition={{ duration: .45, delay: index * .08 }}
-          >
-            <span className="origin-step__number">0{index + 1}</span>
-            <span className="origin-step__icon"><Icon size={18} strokeWidth={1.5} aria-hidden="true" /></span>
-            <div><strong>{step.label}</strong><p>{t(step.note, [
-              'ช่วงหนึ่งผมโตมากับท้องนาและวิถีชีวิตในชนบท',
-              'พอเรียนวิศวะ ผมเริ่มสังเกตกลไกและข้อจำกัดของงานเดิม ๆ',
-              'ผมลองใช้เซนเซอร์วัดความชื้นและส่งข้อมูลจากไร่องุ่น',
-              'ผมฝึกประกอบหุ่นยนต์และควบคุมมอเตอร์',
-              'ผมอยากนำสิ่งที่ฝึกมาใช้ช่วยคนทำเกษตร',
-            ][index])}</p></div>
-          </motion.div>
-        );
-      })}
-    </div>
-  );
-}
+import { EvidenceTag, Reveal, SectionHeading, SectionLabel } from '@/components/ui/Primitives';
 
 export default function OriginCapabilities() {
   const { t } = useLanguage();
@@ -67,7 +25,19 @@ export default function OriginCapabilities() {
               <strong>{t("How can robotics reduce agricultural workload without forcing farmers to become technologists first?", "เราจะทำให้หุ่นยนต์ช่วยเบาแรงได้ยังไง โดยที่คนใช้ไม่ต้องเก่งเรื่องเทคโนโลยีก่อน?")}</strong>
             </Reveal>
           </div>
-          <Reveal className="origin-visual" delay={.12}><OriginTrail /></Reveal>
+          <Reveal className="origin-visual" delay={.12}>
+            <figure className="field-pair">
+              <Image src="/images/field/field-configuration.webp" width={840} height={1120} unoptimized
+                alt={t('Configuring the irrigation system on a laptop at the vineyard', 'ตั้งค่าระบบให้น้ำผ่านแล็ปท็อปที่ไร่องุ่น')} />
+              <Image src="/images/field/vineyard-installation.webp" width={840} height={1120} unoptimized
+                alt={t('Field node mounted beside the vineyard drip line', 'โหนดภาคสนามข้างแนวน้ำหยดที่ไร่องุ่น')} />
+              <figcaption>
+                <strong>Monsoon Valley Vineyard</strong>
+                <p>{t('In my second year, our team took the LoRa system out to the vineyard to test the link between the vines and the office.', 'ตอนปี 2 ผมกับทีมเอาชุด LoRa ไปลองส่งข้อมูลจากแถวองุ่นกลับไปที่สำนักงานของไร่')}</p>
+                <Link href="/work/smart-irrigation">{t('See how we tested it', 'ดูวิธีที่เราทดสอบ')} ↗</Link>
+              </figcaption>
+            </figure>
+          </Reveal>
         </div>
 
         <Reveal className="philosophy-statement">

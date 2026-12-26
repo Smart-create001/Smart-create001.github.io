@@ -3,6 +3,7 @@
 import { useLanguage } from '@/components/layout/LanguageProvider';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, BookMarked, Boxes, ExternalLink, FlaskConical, HelpCircle, ScanSearch } from 'lucide-react';
@@ -111,12 +112,13 @@ export default function VisionKnowledge() {
         <div className="section-shell">
           <div className="vision-heading-grid">
             <SectionHeading label="VISION // AGRI-ROBOTICS" title={<span id="vision-title">{t("Building capability", "ก่อนจะสร้างหุ่นยนต์")}<br /><em>{t("before claiming the future.", "ผมต้องฝึกอะไรบ้าง")}</em></span>} />
-            <Reveal className="vision-principle">
-              <span>DESIGN PRINCIPLE</span>
-              <blockquote>{t("Technology must adapt to farmers,", "ผมอยากให้เครื่องมือ")}<br /><em>{t("not farmers to technology.", "เข้ากับวิธีทำงานของเกษตรกร")}</em></blockquote>
-              <StatusBadge tone="neutral">VISION / CONCEPT</StatusBadge>
-            </Reveal>
+            <p className="field-question">{t('If a robot could travel between the vines, what should it check on each pass to save the grower a trip?', 'ถ้าหุ่นยนต์วิ่งไปตามแถวองุ่นได้ ผมอยากรู้ว่าแต่ละรอบมันควรตรวจอะไรบ้าง ถึงจะช่วยให้คนดูแลไร่เดินน้อยลงได้จริง')}</p>
           </div>
+          <figure className="field-vision">
+            <Image src="/images/field/rover-concept.webp" width={1800} height={819} unoptimized
+              alt={t('A concept rover with a camera moving between rows of grapevines', 'แนวคิดหุ่นยนต์ติดกล้องเคลื่อนที่ระหว่างแถวองุ่น')} />
+            <figcaption>{t('Vineyard scouting rover · AI-generated concept illustration', 'หุ่นยนต์สำรวจไร่องุ่น · ภาพจำลองแนวคิดที่สร้างด้วย AI')}</figcaption>
+          </figure>
           <Reveal><CapabilityRoadmap /></Reveal>
 
           <div className="questions-wrap">
