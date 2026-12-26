@@ -47,6 +47,7 @@ const captions: Record<string, { alt: string; caption: string }> = {
 };
 
 export const statusTh: Record<ProjectStatus, string> = {
+  COMPLETED: 'จบการแข่งขันแล้ว',
   CONCEPT: 'แนวคิด',
   'PROTOTYPE / TESTED': 'ต้นแบบผ่านการทดสอบ',
   TESTING: 'กำลังทดสอบ',

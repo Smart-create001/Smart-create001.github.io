@@ -1,4 +1,4 @@
-export type ProjectStatus = 'CONCEPT' | 'PROTOTYPE / TESTED' | 'TESTING' | 'DEPLOYED' | 'ITERATING';
+export type ProjectStatus = 'COMPLETED' | 'CONCEPT' | 'PROTOTYPE / TESTED' | 'TESTING' | 'DEPLOYED' | 'ITERATING';
 
 export type Project = {
   id: string;
@@ -79,54 +79,21 @@ export const projects: Project[] = [
   {
     id: 'rescue-robotics',
     number: '02',
-    category: 'ROBOTICS × MECHANICAL × CONTROL',
-    title: 'Combat / Rescue Robotics',
-    status: 'PROTOTYPE / TESTED',
-    problem: 'Building robust mobile robotic systems for demanding competition environments.',
-    contribution: ['Mechanical Fabrication', 'Motor Control', 'Integration', 'Testing'],
-    result: 'I competed in MRC2026 Combat 1.5 kg and reached the round of 8 from 32 entrants. The robot had intermittent control loss inside the arena and a BTS7960 drive module failed on site. Its PETG parts also broke under impacts. These failures showed me where the next electrical and mechanical revisions need to focus.',
-    stack: ['Robotics', 'Fabrication', 'Motor Drivers', 'Mechanical Systems'],
+    category: 'MRC2026 · RB.KMITL',
+    title: 'Combat Robotics · 1.5 kg',
+    status: 'COMPLETED',
+    problem: 'Separate electronics modules took up too much space. A larger chassis risked exceeding the 1.5 kg limit, so we moved the components onto a custom PCB.',
+    contribution: ['Embedded programming', 'Motor control', 'Emergency stop', 'PCB design and rework', 'Hardware troubleshooting'],
+    result: 'Our team reached the quarterfinals out of 32 teams. The robot sustained heavy damage and is no longer operational.',
+    stack: ['ESP32', 'i-BUS', 'Flysky FS-i6X', 'BTS7960', 'PCB', 'PETG'],
     visualType: 'robotics',
     heroImage: '/images/projects/combat/02.webp',
-    gallery: [
-      { src: '/images/projects/combat/02.webp', alt: 'Completed combat robot on the workshop floor', caption: 'The assembled combat robot before competition.' },
-      { src: '/images/projects/combat/06.webp', alt: 'Team members assembling the electronics in the 3D printed robot chassis', caption: 'Fitting and checking the electronics inside the chassis.' },
-      { src: '/images/projects/combat/01.webp', alt: 'Robot chassis and drive components during assembly', caption: 'Checking the chassis and drive assembly.' },
-      { src: '/images/projects/combat/10.webp', alt: 'PCB layout and motor driver board design', caption: 'PCB layout prepared to reduce the size of separate modules.' },
-      { src: '/images/projects/combat/05.webp', alt: '3D CAD design of the combat robot chassis', caption: 'Chassis design in CAD.' },
-      { src: '/images/projects/combat/09.webp', alt: 'Mechanical component model designed for fabrication', caption: 'A mechanical part prepared in CAD.' },
-      { src: '/images/projects/combat/11.webp', alt: 'Assembled combat robot being inspected by the team', caption: 'Inspection and adjustment during assembly.' },
-      { src: '/images/projects/combat/15.webp', alt: 'Team members working on the robot during development', caption: 'Working together on the prototype.' },
-      { src: '/images/projects/combat/16.webp', alt: 'Robot club team at the MRC and robot challenge', caption: 'The team at the MRC and robot challenge.' },
-      { src: '/images/projects/combat/13.webp', alt: 'Combat robot being tested in the competition arena', caption: 'Robot test inside the competition arena.' }
-    ],
-    evidence: 'PHYSICAL PROTOTYPE',
-    visualLabel: 'REAL BUILD / PROTOTYPE',
-    summary: 'A second-year club competition project with RB.KMITL. I worked on code and electronics for a 1.5 kg physical combat robot entered in MRC2026.',
-    role: 'I wrote the i-BUS receiver code, motor ramp and PWM control, signal-loss emergency stop, and tuned the controls. I also helped design and assemble the PCB, solder and hot-air rework components, and test and revise the board.',
-    objective: 'Build a robust mobile platform, expose real integration problems and use test evidence to guide the next iteration.',
-    system: [
-      { label: 'STRUCTURE', detail: 'Fabricated chassis and mechanical assembly' },
-      { label: 'DRIVE', detail: 'Motors, drivers and power delivery' },
-      { label: 'CONTROL', detail: 'Operator input and motor response' },
-      { label: 'TEST', detail: 'Physical trials and iteration notes' }
-    ],
-    decisions: [
-      { title: 'Build for access', detail: 'The prototype should allow fast inspection and adjustment during testing.' },
-      { title: 'Use failure as a signal', detail: 'Thermal and loading problems become explicit questions for the next build.' },
-      { title: 'Keep prototype claims bounded', detail: 'Physical testing is evidence of a working prototype, not evidence of field readiness.' }
-    ],
-    evidenceItems: [
-      { claim: 'A physical mobile robot was assembled.', support: 'Mechanical fabrication and integration are documented project contributions.', strength: 'USED IN BUILD' },
-      { claim: 'The drive system was tested.', support: 'Motor-control behavior was observed during physical trials.', strength: 'TESTED' },
-      { claim: 'Field readiness remains unverified.', support: 'The trials covered motor response on the prototype. Field performance has yet to be validated.', strength: 'OBSERVED' }
-    ],
-    lessons: [
-      'Mechanical access and serviceability matter during rapid iteration.',
-      'Motor loading, driver selection and thermal behavior must be considered together.',
-      'Integration quality is often limited by interfaces between disciplines.'
-    ],
-    nextSteps: ['Complete Prototype V0.4 thermal adjustments.', 'Create a repeatable motor-load test.', 'Document chassis revisions with real build evidence.']
+    evidence: 'Top 8 of 32 teams',
+    visualLabel: 'MRC2026',
+    summary: 'During my second-year break, I spent a month with RB.KMITL building and testing a combat robot. We reached the quarterfinals in a field of 32 teams.',
+    role: 'I wrote the control software and helped design, assemble and troubleshoot the electronics.',
+    objective: 'Build a competition robot within the 1.5 kg limit.',
+    system: [], decisions: [], evidenceItems: [], lessons: [], nextSteps: []
   },
   {
     id: 'book-detector',
@@ -325,5 +292,5 @@ export const trail = [
   'Current Draw Question',
   'Motor Driver Note',
   'Cooling Experiment',
-  'Prototype V0.4'
+  'Review test results'
 ];

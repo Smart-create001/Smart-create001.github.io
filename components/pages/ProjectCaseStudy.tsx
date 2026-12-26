@@ -1,5 +1,6 @@
 'use client';
 
+import CombatStory from './CombatStory';
 import Link from 'next/link';
 import { ArrowLeft, ArrowUpRight, CheckCircle2, CircleDotDashed, GitBranch, MoveRight } from 'lucide-react';
 import ProjectVisual from '@/components/projects/ProjectVisual';
@@ -19,6 +20,8 @@ export default function ProjectCaseStudy({ source, related }: { source: Project;
   const thai = language === 'th' && source.id !== 'book-detector';
   const project = thai ? translateProject(source) : source;
   const t = (en: string, th: string) => thai ? th : en;
+
+  if (project.id === 'rescue-robotics') return <CombatStory project={project} />;
 
   return (
     <main id="main-content" className="case-page" lang={thai ? 'th' : 'en'}>

@@ -124,7 +124,7 @@ export default function LabProcess() {
               <div><span>LEARN</span><p>{t("Motor loading and thermal handling required additional investigation.", "ผมต้องศึกษาเรื่องโหลดของมอเตอร์และการระบายความร้อนเพิ่ม")}</p></div>
               <div><span>FIX</span><p>{t("Driver, cooling and system adjustment.", "ปรับไดรเวอร์ การระบายความร้อน และการตั้งค่าระบบ")}</p></div>
             </div>
-            <div className="failure-card__next"><span>NEXT</span><strong>PROTOTYPE V0.4</strong><ArrowDown size={15} aria-hidden="true" /></div>
+            <div className="failure-card__next"><span>NEXT</span><strong>REVIEW TEST RESULTS</strong><ArrowDown size={15} aria-hidden="true" /></div>
           </div>
         </Reveal>
       </section>

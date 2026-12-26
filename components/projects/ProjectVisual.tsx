@@ -14,13 +14,22 @@ export default function ProjectVisual({
   const { language, t } = useLanguage();
   const thai = language === 'th' && project.visualType !== 'vision';
 
+  if (project.visualType === 'robotics' && project.heroImage) {
+    return (
+      <figure className="combat-cover">
+        <img src={project.heroImage} alt={t('Assembled MRC2026 combat robot', 'หุ่นยนต์ต่อสู้ MRC2026 ที่ประกอบเสร็จแล้ว')} loading="lazy" />
+        <figcaption>MRC2026 · {project.evidence}</figcaption>
+      </figure>
+    );
+  }
+
   return (
     <div
       className={`project-visual project-visual--${project.visualType} ${project.heroImage ? 'project-visual--photo' : ''} ${compact ? 'project-visual--compact' : ''}`}
       lang={thai ? 'th' : 'en'}
       aria-label={project.heroImage ? t('Field photograph', 'ภาพถ่ายภาคสนาม') : t('Concept illustration', 'ภาพประกอบแนวคิด')}
     >
-      {project.heroImage ? <img className="project-visual__photo" src={project.heroImage} alt={t('Open field control enclosure with LoRa board, battery, converter and circuit breaker', 'ภายในตู้ควบคุมภาคสนามมีบอร์ด LoRa แบตเตอรี่ ตัวแปลงแรงดัน และเบรกเกอร์')} loading={compact ? 'lazy' : 'eager'} /> : null}
+      {project.heroImage ? <img className="project-visual__photo" src={project.heroImage} alt={project.visualType === 'robotics' ? t('Combat robot built for the MRC2026 competition', 'หุ่นยนต์ Combat ที่ประกอบเพื่อแข่งขัน MRC2026') : t('Open field control enclosure with LoRa board, battery, converter and circuit breaker', 'ภายในตู้ควบคุมภาคสนามมีบอร์ด LoRa แบตเตอรี่ ตัวแปลงแรงดัน และเบรกเกอร์')} loading={compact ? 'lazy' : 'eager'} /> : null}
       <div className="project-visual__meta">
         <span>{project.visualLabel}</span>
         <span>{project.heroImage ? t('REAL PROJECT PHOTOGRAPH', 'ภาพถ่ายจากโครงการ') : t('CONCEPT ILLUSTRATION', 'ภาพประกอบแนวคิด')}</span>
@@ -38,7 +47,7 @@ export default function ProjectVisual({
           <span className="telemetry"><Droplets size={20} /><b>FLOW ACTIVE</b><small>REMOTE CONTROL</small></span>
         </div>
       ) : null}
-      {project.visualType === 'robotics' ? (
+      {project.visualType === 'robotics' && !project.heroImage ? (
         <div className="robot-diagram" aria-hidden="true">
           <span className="robot-wheel robot-wheel--a" />
           <span className="robot-wheel robot-wheel--b" />
@@ -59,7 +68,7 @@ export default function ProjectVisual({
         </div>
       ) : null}
       <div className="project-visual__caption">
-        <span>{project.heroImage ? t('Field control enclosure / Monsoon Valley Vineyard', 'ตู้ควบคุมภาคสนาม / ไร่องุ่น Monsoon Valley') : project.visualType === 'robotics' ? t('Chassis and drive system', 'โครงรถและชุดขับ') : t('Object detection', 'การตรวจจับวัตถุ')}</span>
+        <span>{project.heroImage ? project.visualType === 'robotics' ? t('MRC2026 · Combat 1.5 kg', 'MRC2026 · Combat 1.5 กก.') : t('Field control enclosure / Monsoon Valley Vineyard', 'ตู้ควบคุมภาคสนาม / ไร่องุ่น Monsoon Valley') : project.visualType === 'robotics' ? t('Chassis and drive system', 'โครงรถและชุดขับ') : t('Object detection', 'การตรวจจับวัตถุ')}</span>
         <span>{project.evidence}</span>
       </div>
     </div>
