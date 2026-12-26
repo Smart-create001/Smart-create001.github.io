@@ -7,7 +7,7 @@ import SpotlightCard from '@/components/reactbits/SpotlightCard';
 import ProjectVisual from '@/components/projects/ProjectVisual';
 import { EvidenceTag, StatusBadge } from '@/components/ui/Primitives';
 import { projects } from '@/data/content';
-import { statusTh, translateIrrigation } from '@/data/irrigation-th';
+import { statusTh, translateProject } from '@/data/projects-th';
 import { useLanguage } from '@/components/layout/LanguageProvider';
 
 const filters = [
@@ -56,8 +56,8 @@ export default function ProjectRegistry() {
 
       <div className="registry__grid" aria-live="polite">
         {visible.map(source => {
-          const isTranslated = language === 'th' && source.id === 'smart-irrigation';
-          const project = isTranslated ? translateIrrigation(source) : source;
+          const isTranslated = language === 'th' && source.id !== 'book-detector';
+          const project = isTranslated ? translateProject(source) : source;
           return (
             <SpotlightCard key={project.id} className="registry-card" spotlightColor="rgba(0, 255, 102, 0.1)">
               <article>

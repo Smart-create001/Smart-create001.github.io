@@ -12,18 +12,18 @@ export default function ProjectVisual({
   compact?: boolean;
 }) {
   const { language, t } = useLanguage();
-  const thai = language === 'th' && project.id === 'smart-irrigation';
+  const thai = language === 'th' && project.visualType !== 'vision';
 
   return (
     <div
       className={`project-visual project-visual--${project.visualType} ${project.heroImage ? 'project-visual--photo' : ''} ${compact ? 'project-visual--compact' : ''}`}
       lang={thai ? 'th' : 'en'}
-      aria-label={thai ? `ภาพถ่ายภาคสนามของ${project.title}` : `${project.title} ${project.heroImage ? 'field photograph' : 'technical visual placeholder'}`}
+      aria-label={project.heroImage ? t('Field photograph', 'ภาพถ่ายภาคสนาม') : t('Concept illustration', 'ภาพประกอบแนวคิด')}
     >
       {project.heroImage ? <img className="project-visual__photo" src={project.heroImage} alt={t('Open field control enclosure with LoRa board, battery, converter and circuit breaker', 'ภายในตู้ควบคุมภาคสนามมีบอร์ด LoRa แบตเตอรี่ ตัวแปลงแรงดัน และเบรกเกอร์')} loading={compact ? 'lazy' : 'eager'} /> : null}
       <div className="project-visual__meta">
         <span>{project.visualLabel}</span>
-        <span>{project.heroImage ? t('REAL PROJECT PHOTOGRAPH', 'ภาพถ่ายจากโครงการ') : 'VISUAL PLACEHOLDER / REPLACE WITH REAL EVIDENCE'}</span>
+        <span>{project.heroImage ? t('REAL PROJECT PHOTOGRAPH', 'ภาพถ่ายจากโครงการ') : t('CONCEPT ILLUSTRATION', 'ภาพประกอบแนวคิด')}</span>
       </div>
       {project.visualType === 'irrigation' && !project.heroImage ? (
         <div className="irrigation-diagram" aria-hidden="true">
@@ -45,7 +45,7 @@ export default function ProjectVisual({
           <span className="robot-chassis"><i /><b /></span>
           <span className="robot-arm"><i /></span>
           <span className="robot-dimension robot-dimension--x">CHASSIS / TEST UNIT</span>
-          <span className="robot-dimension robot-dimension--y">V0.3</span>
+          <span className="robot-dimension robot-dimension--y">DRIVE</span>
           <span className="robot-chip"><Cpu size={18} /><small>MOTOR CONTROL</small></span>
         </div>
       ) : null}
@@ -59,7 +59,7 @@ export default function ProjectVisual({
         </div>
       ) : null}
       <div className="project-visual__caption">
-        <span>{project.heroImage ? t('Field control enclosure / Monsoon Valley Vineyard', 'ตู้ควบคุมภาคสนาม / ไร่องุ่น Monsoon Valley') : <>Replace with Smart&apos;s real workshop / field evidence</>}</span>
+        <span>{project.heroImage ? t('Field control enclosure / Monsoon Valley Vineyard', 'ตู้ควบคุมภาคสนาม / ไร่องุ่น Monsoon Valley') : project.visualType === 'robotics' ? t('Chassis and drive system', 'โครงรถและชุดขับ') : t('Object detection', 'การตรวจจับวัตถุ')}</span>
         <span>{project.evidence}</span>
       </div>
     </div>

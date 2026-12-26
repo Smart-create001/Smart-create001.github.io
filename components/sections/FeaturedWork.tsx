@@ -7,19 +7,11 @@ import Link from 'next/link';
 import SpotlightCard from '@/components/reactbits/SpotlightCard';
 import ProjectVisual from '@/components/projects/ProjectVisual';
 import { projects, type Project } from '@/data/content';
-import { statusTh, translateIrrigation } from '@/data/irrigation-th';
+import { statusTh, translateProject } from '@/data/projects-th';
 import { useLanguage } from '@/components/layout/LanguageProvider';
 import { EvidenceTag, SectionHeading, StatusBadge } from '@/components/ui/Primitives';
 
 const otherCardsTh: Record<string, Partial<Project>> = {
-  'rescue-robotics': {
-    title: 'หุ่นยนต์ต่อสู้และกู้ภัย',
-    category: 'หุ่นยนต์ × เครื่องกล × ระบบควบคุม',
-    problem: 'ผมจะทำให้หุ่นยนต์เคลื่อนที่ได้และทนกับสภาพการแข่งขันได้อย่างไร',
-    contribution: ['ขึ้นรูปชิ้นส่วน', 'ควบคุมมอเตอร์', 'ประกอบระบบ', 'ทดสอบต้นแบบ'],
-    result: 'เราได้ประกอบและทดสอบต้นแบบ แล้วนำสิ่งที่เจอมาปรับทั้งกลไกและระบบควบคุมในรอบถัดไป',
-    visualLabel: 'ต้นแบบหุ่นยนต์',
-  },
   'book-detector': {
     title: 'ตรวจจับหนังสือด้วย Computer Vision',
     category: 'ซอฟต์แวร์ × AI × การมองเห็นของคอมพิวเตอร์',
@@ -53,7 +45,7 @@ export default function FeaturedWork() {
       <div className="projects-list">
         {projects.map((source, index) => {
           const isTranslated = language === 'th';
-          const project = isTranslated ? { ...translateIrrigation(source), ...otherCardsTh[source.id] } : source;
+          const project = isTranslated ? { ...translateProject(source), ...otherCardsTh[source.id] } : source;
           const isExpanded = expanded === project.id;
           return (
             <motion.div

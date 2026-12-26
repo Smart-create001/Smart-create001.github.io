@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowUpRight, CheckCircle2, CircleDotDashed, GitBranch, Move
 import ProjectVisual from '@/components/projects/ProjectVisual';
 import { EvidenceTag, StatusBadge } from '@/components/ui/Primitives';
 import type { Project } from '@/data/content';
-import { statusTh, translateIrrigation } from '@/data/irrigation-th';
+import { statusTh, translateProject } from '@/data/projects-th';
 import { useLanguage } from '@/components/layout/LanguageProvider';
 
 const strengthTh = {
@@ -16,8 +16,8 @@ const strengthTh = {
 
 export default function ProjectCaseStudy({ source, related }: { source: Project; related: Project[] }) {
   const { language } = useLanguage();
-  const thai = language === 'th' && source.id === 'smart-irrigation';
-  const project = thai ? translateIrrigation(source) : source;
+  const thai = language === 'th' && source.id !== 'book-detector';
+  const project = thai ? translateProject(source) : source;
   const t = (en: string, th: string) => thai ? th : en;
 
   return (
